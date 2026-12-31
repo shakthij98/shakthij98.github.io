@@ -15,6 +15,7 @@
   <nav aria-label="Sections">
     <a href="#work">Work</a><a href="#demo">Demos</a><a href="#tools">Open source</a><a href="#papers">Papers</a><a href="#cv">CV</a>
   </nav>
+  <div class="contact" id="contact"><button type="button" class="btn small line" id="contact-btn" aria-expanded="false" aria-controls="contact-list">Contact</button><div id="contact-list" hidden></div></div>
   <a class="btn small" href="cv/Shakthivelu_Janardhanan_CV.pdf" download>Download CV</a>
 </header>
 
@@ -55,48 +56,73 @@
   </div>
 </section>
 
-<section class="band dark" id="demo">
-  <div class="player">
-    <div class="intro"><h2>What if a manufacturer disappears?</h2><p>A 45-second look at network sovereignty, the heart of my thesis. Then rebuild the network yourself.</p></div>
-    <div class="stage" id="demo-map"></div>
-    <div class="panel">
-      <p class="cap-n" id="cap-n"></p>
-      <h3 id="cap-t"></h3>
-      <p id="cap-p"></p>
-      <div class="meter" id="meter" hidden>
-        <p><b id="meter-n"></b> <span id="meter-l"></span></p>
-        <div class="bar"><i id="meter-b"></i></div>
-      </div>
-      <div class="try" id="try" hidden>
-        <p>Tap a city to change its manufacturer. Then take one away:</p>
-        <div class="filters" id="try-fail" role="group" aria-label="Manufacturer to take away"></div>
-        <div class="row"><button class="link" type="button" id="try-hubs">All hubs from A</button><button class="link" type="button" id="try-good">Spread out</button></div>
-      </div>
+<section class="band" id="demo">
+  <div class="head"><h2>Demos</h2><p>Three short demos of my work. Choose one and play with it.</p></div>
+  <div class="demos">
+    <div class="demo-menu" id="demo-menu" role="tablist" aria-label="Demos">
+      <button type="button" role="tab" id="tab-ran" aria-controls="demo-ran" aria-selected="true"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 14 11 36M20 14l9 22M15 26h10M12 33h16"/><path d="M12 5a12 12 0 0 0 0 16M28 5a12 12 0 0 1 0 16"/><circle cx="20" cy="13" r="3"/></svg><b>RAN</b><span>Where to split a base station</span></button>
+      <button type="button" role="tab" id="tab-sat" aria-controls="demo-sat" aria-selected="false" tabindex="-1"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M16 14h8v10h-8zM3 15h10v8H3zM27 15h10v8H27zM13 19h3M24 19h3"/><path d="M13 30a10 10 0 0 0 14 0M17 27a5 5 0 0 0 6 0"/></svg><b>Satellite-RAN</b><span>When 5G drops out in flight</span></button>
+      <button type="button" role="tab" id="tab-sov" aria-controls="demo-sov" aria-selected="false" tabindex="-1"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8 7 20l13 12 13-12zM7 20h26"/><circle cx="20" cy="8" r="4"/><circle cx="7" cy="20" r="4"/><circle cx="33" cy="20" r="4"/><circle cx="20" cy="32" r="4"/></svg><b>Sovereignty</b><span>When a manufacturer disappears</span></button>
     </div>
-    <div class="controls">
-      <button type="button" id="play" class="btn light">Play</button>
-      <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position in the demo">
-      <button type="button" id="try-open" class="btn line light">Try it yourself</button>
-    </div>
-  </div>
-  <p class="small">The numbers are calculated on this page for a 17-city German research topology (SNDlib). It illustrates the idea and is not a result from a paper. Read more: <span id="demo-refs"></span></p>
-</section>
 
-<section class="band split" id="split">
-  <div class="head"><h2>Where would you split a base station?</h2><p>A 5G base station is a chain of nine functions. Some can move from the antenna to a central building. Choose a line in the chain to split it there.</p></div>
-  <div class="split-grid">
-    <div class="stack" id="stack"></div>
-    <div class="effect">
-      <div id="scene"></div>
-      <label for="sp-pos">Move the phone<input type="range" id="sp-pos" min="0" max="100" value="50"></label>
-      <button type="button" class="btn line" id="sp-auto" aria-pressed="false">Let the network choose</button>
-      <div class="says" role="status"><h3 id="sp-t"></h3><p id="sp-p"></p></div>
-      <dl class="needs"><div><dt>Fiber load per cell</dt><dd id="sp-rate"></dd></div><div><dt>Longest delay allowed</dt><dd id="sp-delay"></dd></div></dl>
-      <div class="bar"><i id="sp-bar"></i></div>
-      <p class="small" id="sp-x"></p>
+    <div class="demo-panel" id="demo-ran" role="tabpanel" aria-labelledby="tab-ran">
+      <div class="demo-head"><h3>Where would you split a base station?</h3><p>A 5G base station is a chain of five functions. Choose a line to split it there: everything before the line moves to a central building, the rest stays at the antennas.</p></div>
+      <div class="split-grid">
+        <div class="chain"><p class="units"><span><b>Central unit (CU)</b> one for many cells</span><span><b>Distributed unit (DU)</b> one per antenna</span></p><div class="stack" id="stack"></div></div>
+        <div id="scene"></div>
+        <div class="effect">
+          <div class="says" role="status"><h4 id="sp-t"></h4><p id="sp-p"></p></div>
+          <label for="sp-pos">Move the phone<input type="range" id="sp-pos" min="0" max="100" value="50"></label>
+          <button type="button" class="btn line" id="sp-auto" aria-pressed="false">Let the network choose</button>
+        </div>
+        <dl class="tiles" id="sp-tiles"></dl>
+      </div>
+      <p class="small">Arrows compare with the PDCP-RLC split. Splitting closer to the radio removes interference, but needs far more fiber and quicker reactions. The functions, fiber loads and interference values come from my paper with Alberto Martínez Alba, where 3GPP is the source of the loads. The RLC-MAC load and the delays are 3GPP values too (TR 38.801). The scene is simplified. Read more: <span id="split-refs"></span></p>
+    </div>
+
+    <div class="demo-panel" id="demo-sat" role="tabpanel" aria-labelledby="tab-sat" hidden>
+      <div class="demo-head"><h3>What if 5G drops out in flight?</h3><p>An aircraft talks to the ground over 5G and a satellite at once. Cut a link, bring it back, and watch the data move.</p></div>
+      <div class="sat-grid">
+        <div id="sat-scene"></div>
+        <div class="effect">
+          <div class="says" role="status"><h4 id="sat-t"></h4><p id="sat-p"></p></div>
+          <div class="row"><button type="button" class="btn line" id="cut-g5" aria-pressed="false">Cut the 5G link</button><button type="button" class="btn line" id="cut-sat" aria-pressed="false">Cut the satellite link</button></div>
+          <button type="button" class="btn" id="sat-play">Play the test</button>
+        </div>
+        <div class="chart"><p class="legend"><b>Data rate in Mbit/s</b><span><i style="background:var(--blue)"></i>5G</span><span><i style="background:var(--sat)"></i>Satellite</span></p><div id="sat-chart"></div></div>
+        <div class="how"><p><b>Who refills 5G fastest?</b> Choose what the sender watches, then cut and restore 5G.</p><div class="filters" id="sat-how" role="group" aria-label="What the sender watches"><button type="button" data-k="loss" aria-pressed="true">Lost data</button><button type="button" data-k="delay" aria-pressed="false">Delay</button><button type="button" data-k="speed" aria-pressed="false">Link speed</button></div></div>
+        <dl class="tiles" id="sat-tiles"></dl>
+      </div>
+      <p class="small">Link capacities and delays are those of the realistic scenario in my paper with Airbus. The curve is a simplified drawing of its findings, not measured data. Read more: <span id="sat-refs"></span></p>
+    </div>
+
+    <div class="demo-panel" id="demo-sov" role="tabpanel" aria-labelledby="tab-sov" hidden>
+      <div class="demo-head"><h3>What if a manufacturer disappears?</h3><p>A 45-second look at network sovereignty, the heart of my thesis. Then rebuild the network yourself.</p></div>
+      <div class="player">
+        <div class="stage" id="demo-map"></div>
+        <div class="panel">
+          <p class="cap-n" id="cap-n"></p>
+          <h4 id="cap-t"></h4>
+          <p id="cap-p"></p>
+          <div class="meter" id="meter" hidden>
+            <p><b id="meter-n"></b> <span id="meter-l"></span></p>
+            <div class="bar"><i id="meter-b"></i></div>
+          </div>
+          <div class="try" id="try" hidden>
+            <p>Tap a city to change its manufacturer. Then take one away:</p>
+            <div class="filters" id="try-fail" role="group" aria-label="Manufacturer to take away"></div>
+            <div class="row"><button class="link" type="button" id="try-hubs">All hubs from A</button><button class="link" type="button" id="try-good">Spread out</button></div>
+          </div>
+        </div>
+        <div class="controls">
+          <button type="button" id="play" class="btn">Play</button>
+          <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position in the demo">
+          <button type="button" id="try-open" class="btn line">Try it yourself</button>
+        </div>
+      </div>
+      <p class="small">The numbers are calculated on this page for a 17-city German research topology (SNDlib). It illustrates the idea and is not a result from a paper. Read more: <span id="demo-refs"></span></p>
     </div>
   </div>
-  <p class="small">A simplified picture. Rates and delays are the downlink reference values of 3GPP TR 38.801 for a 100 MHz cell with 8 MIMO layers. “Let the network choose” shows the idea behind my work on dynamic splits: centralize only while it pays off. Read more: <span id="split-refs"></span></p>
 </section>
 
 <section class="band" id="tools">
@@ -111,6 +137,7 @@
     <div class="filters" id="paper-filter" role="group" aria-label="Filter papers"></div>
   </div>
   <p id="paper-count" role="status" class="small"></p>
+  <div class="paper-head" aria-hidden="true"><span>Year</span><span>Paper</span><span>Type</span><span>Venue</span></div>
   <ol class="papers" id="paper-list"></ol>
 </section>
 
@@ -130,7 +157,10 @@
 <footer class="band dark"><p>Shakthivelu Janardhanan, Munich</p><p id="links"></p></footer>
 <script src="data/profile.js"></script>
 <script src="assets/network.js"></script>
+<script src="assets/demos.js"></script>
 <script src="assets/split.js"></script>
+<script src="assets/satellite.js"></script>
+<script src="assets/figures.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>

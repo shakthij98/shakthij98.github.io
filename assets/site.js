@@ -66,7 +66,7 @@ const themeOptions = Object.entries(P.themes).map(([k, t]) => [k, t.name]);
   const total = scenes.reduce((a, x) => a + x.s, 0);
   let time = 0, on = false, last = 0, trying = false, shown = -1, own = { ...hubs }, fail = 'none';
   const paint = NET.draw($('demo-map'), { label: 'Animated map of 17 German cities, colored by equipment manufacturer', letters: true, onTap: n => { if (!trying) return; own[n] = 'BCA'['ABC'.indexOf(own[n])]; tryShow(); } });
-  const meter = m => { $('meter').hidden = !m; if (m) { $('meter-n').textContent = pct(m) + '%'; $('meter-l').textContent = `of the pairs of running cities still reach each other (${m.ok} of ${m.all})`; $('meter-b').style.width = pct(m) + '%'; } };
+  const meter = m => { $('meter').hidden = !m; if (m) { $('meter-n').textContent = pct(m) + '%'; $('meter-l').textContent = `of the pairs of running cities still reach each other (${m.ok} of ${m.all})`; $('meter-b').style.width = pct(m) + '%'; $('meter').className = 'meter ' + (pct(m) === 100 ? 'good' : 'bad'); } };
   const caption = (n, t, p) => { $('cap-n').textContent = n; $('cap-t').textContent = t; $('cap-p').textContent = p; };
   const show = () => {
     let t = time, i = 0; while (i < scenes.length - 1 && t >= scenes[i].s) t -= scenes[i++].s;
@@ -111,20 +111,39 @@ const themeOptions = Object.entries(P.themes).map(([k, t]) => [k, t.name]);
   const awards = P.publications.filter(p => p.award).length, first = P.publications.filter(p => p.authors.startsWith('S. Janardhanan')).length;
   $('papers-h').textContent = `${P.publications.length} papers`;
   $('papers-p').textContent = `${first} as first author, and ${count[awards]} with an award.`;
-  let k = 'all';
+  let k = 'all', open = '';
   const fold = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  // Every paper is a conference, journal or magazine publication; the finer kind goes below it.
+  const type = p => ['Journal', 'Magazine', 'Conference'].includes(p.kind) ? p.kind : `Conference<small>${p.kind}</small>`;
+  const row = p => `<li id="p-${p.id}"><span class="yr">${p.year}</span><div><h3><button type="button" aria-expanded="false" aria-controls="x-${p.id}">${esc(p.title)}</button></h3><p class="au">${esc(p.authors)}</p></div><span class="type">${type(p)}</span><div class="meta">${esc(p.venue)}${p.note ? ', ' + esc(p.note) : ''}<br>${tags(p.themes)}${p.award ? `<br><span class="aw">${esc(p.award)}</span>` : ''}</div><div class="brief" id="x-${p.id}" hidden></div></li>`;
+  const brief = p => `<figure>${window.FIGURES[p.id]()}<figcaption>${esc(p.brief.caption)}</figcaption></figure><dl><dt>Question</dt><dd>${esc(p.brief.question)}</dd><dt>Idea</dt><dd>${esc(p.brief.idea)}</dd><dt>Finding</dt><dd>${esc(p.brief.finding)}</dd></dl><p class="full">${p.doi ? `<a href="https://doi.org/${esc(p.doi)}">Read the paper</a>` : 'The paper has no online link yet.'}</p>`;
+  // One paper is open at a time. Choosing the open one again closes it.
+  const toggle = id => {
+    if (open) { const li = $('p-' + open); if (li) { li.classList.remove('open'); li.querySelector('button').setAttribute('aria-expanded', false); $('x-' + open).hidden = true; } }
+    open = open === id ? '' : id;
+    if (open) { const li = $('p-' + open), x = $('x-' + open); if (!x.innerHTML) x.innerHTML = brief(pubs[open]); x.hidden = false; li.classList.add('open'); li.querySelector('button').setAttribute('aria-expanded', true); }
+  };
   const show = () => {
-    const q = fold($('q').value.trim());
-    const hits = P.publications.filter(p => (k === 'all' || p.domain === k || p.themes.includes(k) || (k === 'award' && p.award)) && fold([p.title, p.authors, p.venue, p.year, p.kind].join(' ')).includes(q));
+    const q = fold($('q').value.trim()); open = '';
+    const hits = P.publications.filter(p => (k === 'all' || p.domain === k || p.themes.includes(k) || (k === 'award' && p.award)) && fold([p.title, p.authors, p.venue, p.year, p.kind, ['Journal', 'Magazine'].includes(p.kind) ? '' : 'conference'].join(' ')).includes(q));
     $('paper-count').textContent = hits.length === P.publications.length ? '' : hits.length ? `${hits.length} of ${P.publications.length} papers` : 'No paper matches. Try another word or choose All.';
-    $('paper-list').innerHTML = hits.map(p => `<li id="p-${p.id}"><span class="yr">${p.year}</span><div>${p.doi ? `<a href="https://doi.org/${esc(p.doi)}">${esc(p.title)}</a>` : `<b>${esc(p.title)}</b>`}<p class="au">${esc(p.authors)}</p></div><div class="meta">${esc(p.venue)}${p.note ? ', ' + esc(p.note) : ''}<br>${tags(p.themes)}${p.award ? `<br><span class="aw">${esc(p.award)}</span>` : ''}</div></li>`).join('');
+    $('paper-list').innerHTML = hits.map(row).join('');
   };
   const pick = buttons($('paper-filter'), [['all', 'All'], ['wired', 'Wired'], ['wireless', 'Wireless'], ...themeOptions, ['award', 'Awarded']], v => { k = v; show(); });
   $('q').oninput = show; show();
-  // A link to a paper that is filtered out has to bring it back first.
-  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#p-"]'); if (a && !document.getElementById(a.hash.slice(1))) { $('q').value = ''; pick('all'); } });
+  $('paper-list').addEventListener('click', e => {
+    if (e.target.closest('.brief,a')) return;
+    const li = e.target.closest('li'); if (!li || String(getSelection())) return;
+    const y = li.getBoundingClientRect().top; toggle(li.id.slice(2));
+    // Closing a tall paper above moves the list, so keep the chosen one where it was.
+    scrollBy({ top: li.getBoundingClientRect().top - y, behavior: 'instant' });
+  });
+  // A link to a paper opens it, and first brings it back if it is filtered out.
+  const visit = id => { if (!pubs[id]) return; if (!$('p-' + id)) { $('q').value = ''; pick('all'); } if (open !== id) toggle(id); };
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#p-"]'); if (a) visit(a.hash.slice(3)); });
+  if (location.hash.startsWith('#p-')) visit(location.hash.slice(3));
 }
-$('split-refs').innerHTML = ['tnsm21', 'globecom20'].map(ref).join(', ') + '.';
+$('split-refs').innerHTML = ['tnsm21', 'globecom20'].map(ref).join(', ') + '.'; $('sat-refs').innerHTML = ref('fnwf26') + '.';
 $('ask-list').innerHTML = P.questions.map(x => `<li><b>${esc(x.q)}</b>${ref(x.pub)}</li>`).join('');
 
 /* CV */
@@ -133,6 +152,14 @@ $('exp').innerHTML = P.experience.map(j => `<article class="job"><b>${esc(j.role
 $('edu').innerHTML = P.education.map(j => `<article class="job"><b>${esc(j.degree)}</b><p>${esc(j.org)}</p><p class="small">${esc(j.from)} to ${esc(j.to)}. ${esc(j.note)}</p></article>`).join('');
 $('awards').innerHTML = P.awards.map(a => `<li><span class="y">${esc(a.year)}</span><span><b>${esc(a.name)}</b>${esc(a.for)}</span></li>`).join('');
 $('skills').innerHTML = P.skills.map(s => `<dt>${esc(s.name)}</dt><dd>${esc(s.items.join(', '))}</dd>`).join('');
-$('links').innerHTML = `<a href="mailto:${esc(P.email)}">${esc(P.email)}</a>` + Object.entries(P.links).map(([n, u]) => `<a href="${esc(u)}">${esc(n)}</a>`).join('');
+$('links').innerHTML = $('contact-list').innerHTML = `<a href="mailto:${esc(P.email)}">${esc(P.email)}</a>` + Object.entries(P.links).map(([n, u]) => `<a href="${esc(u)}">${esc(n)}</a>`).join('');
+/* Contact menu in the top bar: the same links as in the footer */
+{
+  const open = v => { $('contact-list').hidden = !v; $('contact-btn').setAttribute('aria-expanded', v); };
+  $('contact-btn').onclick = () => open($('contact-list').hidden);
+  document.addEventListener('click', e => { if (!e.target.closest('#contact') || e.target.closest('#contact-list a')) open(false); });
+  $('contact').addEventListener('keydown', e => { if (e.key === 'Escape') { open(false); $('contact-btn').focus(); } });
+  $('contact').addEventListener('focusout', e => { if (e.relatedTarget && !$('contact').contains(e.relatedTarget)) open(false); });
+}
 if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
