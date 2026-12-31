@@ -34,7 +34,7 @@ function check(dug, plan, power) {
 const orders = window.LAB.shuffles(2025, 300, streets.length), MAX = 6, memo = {};
 const average = (plan, power, n) => memo[plan + power + n] ??= Math.round(100 * orders.reduce((s, o) => s + check(new Set(o.slice(0, n)), plan, power).filter(Boolean).length, 0) / orders.length / homes.length);
 
-let plan = 'none', power = false, order = window.LAB.shuffles(1389, 1, streets.length)[0], dug = new Set(order.slice(0, 2));
+let plan = 'none', power = true, order = window.LAB.shuffles(1389, 1, streets.length)[0], dug = new Set(order.slice(0, 2));
 const beside = (e, off) => { const [[x1, y1], [x2, y2]] = streets[e].map(n => cross[n]), dx = -(y2 - y1) / size[e] * off, dy = (x2 - x1) / size[e] * off; return `M${(x1 + dx).toFixed(1)} ${(y1 + dy).toFixed(1)}L${(x2 + dx).toFixed(1)} ${(y2 + dy).toFixed(1)}`; };
 const used = lists => [...new Set(lists.flat())], put = ([x, y]) => `transform="translate(${x} ${y})"`, mid = e => [0, 1].map(k => (cross[streets[e][0]][k] + cross[streets[e][1]][k]) / 2);
 // A home stands next to its street, moved towards the middle of the town, so that neighbors don't touch.
@@ -43,24 +43,24 @@ $('acc-scene').innerHTML = `<svg viewBox="0 0 560 406" role="group" aria-label="
 <path d="${streets.map((_, e) => beside(e, 0)).join('')}" stroke="#fff" stroke-width="28" stroke-linecap="round"/>
 <path id="acc-pow" class="wire-p" d="${used([...homes.map(h => [h.e, ...h.power]), ...officePower]).map(e => beside(e, -8)).join('')}"/><path class="wire-f" d="${used(homes.map(h => [h.e, ...h.fiber.path])).map(e => beside(e, 0)).join('')}"/><path class="wire-m" d="${used(main.none.flat()).map(e => beside(e, 0)).join('')}"/><path class="wire-b" id="acc-back"/>
 ${streets.map((_, e) => `<g class="dig" data-e="${e}" tabindex="0" role="button" aria-label="Street ${e + 1}"><path class="hole" d="${beside(e, 0)}"/><path class="hit" d="${beside(e, 0)}"/><path class="cone" ${put(mid(e))} d="M-11 11 0-13 11 11z"/></g>`).join('')}
-${homes.map(h => `<path class="house" ${put(plot(h.e))} d="M-13 12V-2L0-14 13-2V12z"/>`).join('')}
+${homes.map(h => `<g class="house" ${put(plot(h.e))}><path d="M-13 12V-2L0-14 13-2V12z"/><path class="bolt" d="M2-8-5 2H0L-2 9 5-1H0z"/></g>`).join('')}
 <g id="acc-bolts">${stations.map(n => `<g ${put(cross[n])}><circle r="15" class="trafo"/><path d="M3-10-6 2H0L-3 10 6-2H0z" fill="#fff"/></g>`).join('')}</g>
 ${offices.map((n, i) => `<g class="office" id="acc-of${i}" ${put(cross[n])}><rect x="-46" y="-16" width="92" height="32" rx="5"/><text y="6" text-anchor="middle">Office ${i + 1}</text></g>`).join('')}</svg>`;
 
 const verdict = gap => gap <= 3 ? 'good' : gap <= 9 ? 'fair' : 'bad';
 function show() {
-  const n = dug.size, on = check(dug, plan, power), up = on.filter(Boolean).length, hidden = power ? check(dug, plan, false).filter(Boolean).length - up : 0;
+  const n = dug.size, on = check(dug, plan, power), up = on.filter(Boolean).length, fib = check(dug, plan, false), dark = fib.filter((x, i) => x && !on[i]).length, cut = homes.length - up - dark;
   $('acc-back').setAttribute('d', plan === 'none' ? '' : used(main[plan].map(r => r[1])).map(e => beside(e, 8)).join(''));
   $('acc-of1').style.display = plan === 'B' ? '' : 'none'; $('acc-pow').style.display = $('acc-bolts').style.display = power ? '' : 'none';
   $('acc-key-b').hidden = plan === 'none'; $('acc-key-p').hidden = !power;
-  $('acc-scene').querySelectorAll('.house').forEach((e, i) => e.classList.toggle('off', !on[i]));
+  $('acc-scene').querySelectorAll('.house').forEach((e, i) => { e.classList.toggle('off', !on[i]); e.classList.toggle('dark', fib[i] && !on[i]); });
   $('acc-scene').querySelectorAll('.dig').forEach(e => { const x = dug.has(+e.dataset.e); e.classList.toggle('on', x); e.setAttribute('aria-pressed', x); });
   for (const b of $('acc-plan').children) b.setAttribute('aria-pressed', b.dataset.k === plan);
-  $('acc-power').setAttribute('aria-pressed', power); $('acc-power').textContent = power ? 'Take the power cables away' : 'Add the power cables';
+  $('acc-power').textContent = power ? 'Hide the power cables' : 'Show the power cables';
   $('acc-n').textContent = n; $('acc-dig').value = n;
   $('acc-t').textContent = `${up} of ${homes.length} homes are online`;
-  $('acc-p').textContent = hidden ? `For ${hidden} of the red homes the fiber still works, but the power does not reach them or their office.`
-    : { none: 'Each area hangs on a single fiber route. One cut can take many homes offline.', A: 'Each area has a second route to the same office. If one is cut, the other takes over.', B: 'Each area has a second route, to another office. If one is cut, the other takes over.' }[plan];
+  const why = !n ? '' : power ? `${cut} lost their fiber, ${dark} only their power. ` : `${cut} lost their fiber. `;
+  $('acc-p').textContent = why + { none: 'Each area hangs on one fiber route.', A: 'Each area has a second route to the same office.', B: 'Each area has a second route, to another office.' }[plan];
   const mean = average(plan, power, n), best = average('B', power, n), a = extra('A').toFixed(1), b = extra('B').toFixed(1);
   $('acc-tiles').innerHTML = window.tile('Homes online on average', mean + '%', '', !n ? 'Nothing is broken yet' : plan === 'B' ? 'The best of the three plans' : `${best - mean} points below a second office`, verdict(best - mean))
     + window.tile('Extra fiber for the backup', { none: 'None', A: a + ' km', B: b + ' km' }[plan], '', { none: 'But no backup either', A: `More than the ${b} km for a second office`, B: `Less than the ${a} km for a second route` }[plan], { none: 'bad', A: 'fair', B: 'good' }[plan]);
