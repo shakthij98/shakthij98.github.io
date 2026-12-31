@@ -20,7 +20,7 @@ window.PROFILE = {
         "Developed six open-source tools (PyRBD, PyRBD++, PyRBD3, PyRobust, Fast-MCS and a dependability suite with a GUI) with parallel Python and C++ code. Building a CI/CD pipeline on GitHub Actions and a Docker container for them.",
         "Task lead for network sovereignty in the European CELTIC project SUSTAINET-Advance, and coordinator of the 6G Future Lab Bavaria at TUM. Delivered on time and within scope with several stakeholders.",
         "Planned a rail data network, core and transport networks, and fiber access networks (passive optical networks, ITU-T protection schemes) for robustness and cost, and gave operators design guidelines.",
-        "Investigating failure recovery in multi-zone cloud deployments.",
+        "Investigating failure recovery in multi-zone cloud deployments on AWS and SAP, and schedulers and congestion control for Multipath QUIC in satellite and 5G networks.",
         "Supervised 20+ student theses, managing several projects in parallel.",
         "Teaching: communication network reliability, techno-economic analysis of networks, optical networks."
       ]
@@ -31,7 +31,7 @@ window.PROFILE = {
       "from": "April 2026", "to": "June 2026",
       "points": [
         "Built an emulation framework to evaluate congestion control and scheduling in Multipath TCP for reliable satellite and 5G integration. Published at IEEE FNWF 2026.",
-        "Investigated sovereignty in satellite networks."
+        "Studied sovereignty in next-generation satellite networks such as Iris²."
       ]
     },
     {
@@ -99,11 +99,14 @@ window.PROFILE = {
       { "title": "Where to add the next link", "themes": ["availability", "sovereignty"], "text": "Picking the few new links that raise availability, capacity or sovereignty the most for their cost.", "pubs": ["ccnc27", "ants24"] },
       { "title": "Which nodes matter most", "themes": ["availability", "resilience"], "text": "Minimal cut sets show which nodes a network cannot afford to lose, and give a simple estimate of flow availability.", "pubs": ["relmag26", "wue25"] },
       { "title": "Routing and buying at the same time", "themes": ["availability"], "text": "Zohra chooses the routes and the manufacturers together, so the budget buys the most availability.", "pubs": ["cqr23"] },
-      { "title": "Fiber access and the power grid", "themes": ["resilience"], "text": "Fiber to the home still needs electricity. This planning study fails streets in both networks and compares protection schemes.", "pubs": ["icton25c"] }
+      { "title": "Fiber access and the power grid", "themes": ["resilience"], "text": "Fiber to the home still needs electricity. This planning study fails streets in both networks and compares protection schemes.", "pubs": ["icton25c"] },
+      { "title": "Failure recovery in the cloud", "themes": ["availability", "resilience"], "text": "Work in progress: how deployments that span several cloud zones on AWS and SAP recover when one zone fails.", "pubs": [] },
+      { "title": "Routing across several networks", "themes": ["sovereignty"], "text": "Work in progress: keeping traffic sovereign when its route crosses networks run by different operators.", "pubs": [] }
     ],
     "wireless": [
       { "title": "Satellite and 5G, working as one", "demo": "demo-sat", "themes": ["availability", "resilience"], "text": "What Multipath TCP does when the satellite or the 5G link drops: five congestion control algorithms and four schedulers, tested in emulation with Airbus.", "pubs": ["fnwf26"] },
-      { "title": "Sovereignty in satellite networks", "themes": ["sovereignty"], "text": "A research stay at Airbus Research and Technology on which dependencies matter in next-generation satellite networks.", "pubs": [] },
+      { "title": "Multipath QUIC over satellite and 5G", "themes": ["availability", "resilience"], "text": "Work in progress: how schedulers and congestion control behave when Multipath QUIC uses both links at once.", "pubs": [] },
+      { "title": "Sovereignty in satellite networks", "themes": ["sovereignty"], "text": "I studied Iris², the planned European satellite constellation, during a research stay at Airbus Research and Technology.", "pubs": [] },
       { "title": "5G base stations that adapt", "themes": [], "demo": "demo-ran", "text": "Flexible functional splits: moving radio processing between the antennas and a central unit as interference changes, evaluated on operator-grade hardware.", "pubs": ["tnsm21", "globecom20"] },
       { "title": "Body area network for healthcare", "themes": [], "text": "Body sensors report through an ordinary smart watch, and computers at the network edge spot anomalies and raise alerts early. Built and tested as a real system.", "pubs": ["wimob19"] },
       { "title": "5G testbed", "themes": [], "text": "Flexible functional splits in a working 5G base station, built with software radios and srsRAN at TUM.", "pubs": [] },
