@@ -36,4 +36,4 @@ python tools/build_cv.py
 
 ## Credits
 
-Topology: "nobel-germany" from [SNDlib](https://sndlib.put.poznan.pl/). Typeface: [Archivo](https://github.com/Omnibus-Type/Archivo), SIL Open Font License (`assets/fonts/OFL.txt`).
+Topology: "nobel-germany" from [SNDlib](https://sndlib.put.poznan.pl/). Typeface: [Montserrat](https://github.com/JulietaUla/Montserrat), SIL Open Font License (`assets/fonts/OFL.txt`).

@@ -22,17 +22,12 @@ arg.add_argument("--private", help="JSON file with the phone number")
 arg = arg.parse_args()
 P = json.loads((ROOT / "data/profile.js").read_text("utf-8").split("=", 1)[1].strip().rstrip(";"))
 
-# Embedded fonts if available (Linux, or Arial on Windows), else the PDF standard font.
-FONT, BOLD = "Helvetica", "Helvetica-Bold"
-for reg, bold in [("/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf", "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"),
-                  ("C:/Windows/Fonts/arial.ttf", "C:/Windows/Fonts/arialbd.ttf")]:
-    if pathlib.Path(reg).exists():
-        pdfmetrics.registerFont(TTFont("CV", reg)); pdfmetrics.registerFont(TTFont("CV-Bold", bold))
-        FONT, BOLD = "CV", "CV-Bold"
-        break
+FONT, BOLD = "Montserrat", "Montserrat-Bold"
+for f, file in ((FONT, "Montserrat-Regular.ttf"), (BOLD, "Montserrat-Bold.ttf")):
+    pdfmetrics.registerFont(TTFont(f, ROOT / "tools/fonts" / file))
 pdfmetrics.registerFontFamily(FONT, normal=FONT, bold=BOLD, italic=FONT, boldItalic=BOLD)
 
-def style(name, **k): return ParagraphStyle(name, **{**dict(fontName=FONT, fontSize=9.6, leading=12.6, alignment=TA_LEFT, textColor="#111111"), **k})
+def style(name, **k): return ParagraphStyle(name, **{**dict(fontName=FONT, fontSize=9, leading=12, alignment=TA_LEFT, textColor="#111111"), **k})
 body, name = style("b"), style("n", fontName=BOLD, fontSize=19, leading=23)
 head = style("h", fontName=BOLD, fontSize=12, leading=15, spaceBefore=8)
 job = style("j", fontName=BOLD, fontSize=10.2, leading=13)
