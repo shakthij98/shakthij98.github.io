@@ -111,6 +111,7 @@ svg text{font-family:Archivo,Arial,sans-serif}
 .tile.good{--v:var(--ok)}.tile.bad{--v:var(--bad)}
 .tile dt{margin:0;font-weight:600;font-size:16px}.tile .verdict{grid-row:1;grid-column:2;color:#fff;background:var(--v);border-radius:4px;padding:1px 9px;font-size:15px}
 .tile dd{grid-column:1/-1;font-size:30px;font-weight:800;line-height:1.2;color:var(--v)}.tile p{grid-column:1/-1;font-size:15px;color:var(--v);font-weight:600}.arr{font-size:17px}
+#sp-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}#sp-tiles .tile{padding-inline:14px;grid-template-rows:auto auto 1fr}#sp-tiles dt{min-height:2.7em;line-height:1.35}#sp-tiles dd{font-size:26px}
 
 .way path{fill:none;stroke:#bdd0e1;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}.way .pk{stroke:var(--blue);stroke-width:7;stroke-dasharray:2 15;animation:way 1s linear infinite}#way-sat .pk{stroke:#3b9aa3;animation-duration:2.4s}
 @keyframes way{to{stroke-dashoffset:-17}}
@@ -174,7 +175,7 @@ svg text{font-family:Archivo,Arial,sans-serif}
 footer{padding-block:36px!important;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
 #links{display:flex;flex-wrap:wrap;gap:4px 24px}
 
-@media(max-width:1120px){.hero{align-items:start}.puzzle{grid-template:"ask" "map" "state"/minmax(0,1fr)}.puzzle-ask{padding-bottom:20px}.puzzle-state{padding-top:20px;min-height:150px}#hero-status{border:0;padding:0}}
+@media(max-width:1120px){#sp-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}#sp-tiles dt{min-height:0}.hero{align-items:start}.puzzle{grid-template:"ask" "map" "state"/minmax(0,1fr)}.puzzle-ask{padding-bottom:20px}.puzzle-state{padding-top:20px;min-height:150px}#hero-status{border:0;padding:0}}
 @media(max-width:900px){
  html{scroll-padding-top:0}.nav{position:relative;flex-wrap:wrap;gap:4px 12px}.nav nav{order:3;flex-basis:100%;overflow-x:auto}.nav nav a{padding:10px 12px 10px 0;white-space:nowrap}
  .hero,.two,.ask,.cv,.demos,.split-grid,.sat-grid,.brief{grid-template-columns:minmax(0,1fr)}.player{grid-template:"stage" "panel" "controls"/minmax(0,1fr)}
@@ -188,6 +189,6 @@ footer{padding-block:36px!important;display:flex;flex-wrap:wrap;gap:12px 32px;ju
  .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
  .paper-head{display:none}.papers li{grid-template-columns:52px minmax(0,1fr)}.papers .type,.papers .meta{grid-column:2;padding-left:26px}.papers .type small{display:inline;margin-left:8px}.brief{padding-left:0}.brief figure{grid-row:auto;max-width:460px}
 }
-@media(max-width:600px){#scene text,#sat-scene text{font-size:21px}.chart text{font-size:22px}.tiles{grid-template-columns:minmax(0,1fr)}.says{min-height:9.2em}.nav>.btn{display:none}.tools{grid-template-columns:minmax(0,1fr)}.controls{flex-wrap:wrap}.controls input{order:-1;flex-basis:100%}.controls .btn{flex:1}.puzzle-ask,.puzzle-state{padding-inline:18px}}
+@media(max-width:600px){#scene text,#sat-scene text{font-size:21px}.chart text{font-size:22px}.tiles,#sp-tiles{grid-template-columns:minmax(0,1fr)}.says{min-height:9.2em}.nav>.btn{display:none}.tools{grid-template-columns:minmax(0,1fr)}.controls{flex-wrap:wrap}.controls input{order:-1;flex-basis:100%}.controls .btn{flex:1}.puzzle-ask,.puzzle-state{padding-inline:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 @media print{.nav,.hero-map,.puzzle,#demo,.actions,.filters,.search,#ask{display:none}.hero{background:none}}

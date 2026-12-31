@@ -49,7 +49,10 @@ function show() {
   $('sp-p').textContent = near
     ? k === 4 ? `The phone is close to antenna ${mine}, so there is little interference to remove. The fiber carries a heavy load for a small gain.` : `The phone is close to antenna ${mine}. There is little interference, so a light split is enough.`
     : ['', `The antennas do not coordinate. Antenna ${other} disturbs the phone at the cell edge.`, `The MAC still sits at each antenna, so nobody coordinates. Antenna ${other} keeps disturbing the phone.`, `One central scheduler serves both antennas. It tells antenna ${other} to pause while antenna ${mine} sends.`, 'The CU shapes both signals, so the antennas send to the phone together. Interference turns into useful signal.'][k];
-  $('sp-tiles').innerHTML = window.tile('Fiber load per cell', ...o.fiber) + window.tile('Longest delay allowed', ...o.delay) + window.tile('Interference left', ...o.left);
+  // Interference at the phone: how close it is to the cell edge, times what the split leaves. A simplified rule, not from a paper.
+  const felt = edge * [0, 1, 1, .6, .01][k], level = felt < .4 ? 0 : felt < .75 ? 1 : 2;
+  const why = near ? ['', `Close to antenna ${mine}`] : k === 4 ? ['▼', 'Removed by the split'] : k === 3 ? ['▼', 'Partly removed by the split'] : ['', level === 2 ? 'At the cell edge' : 'Near the cell edge'];
+  $('sp-tiles').innerHTML = window.tile('Fiber load per cell', ...o.fiber) + window.tile('Longest delay allowed', ...o.delay) + window.tile('Interference left', ...o.left) + window.tile('Interference at the phone', ['Low', 'Medium', 'High'][level], ...why, ['good', 'fair', 'bad'][level]);
   $('sp-auto').setAttribute('aria-pressed', auto); $('sp-pos').value = pos;
 }
 const follow = () => { if (auto) { const e = 1 - Math.abs(pos - 50) / 50; k = e < .4 ? 1 : e < .75 ? 3 : 4; } };
