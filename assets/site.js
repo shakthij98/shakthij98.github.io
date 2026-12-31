@@ -115,7 +115,7 @@ const themeOptions = Object.entries(P.themes).map(([k, t]) => [k, t.name]);
   const fold = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   // Every paper is a conference, journal or magazine publication; the finer kind goes below it.
   const type = p => ['Journal', 'Magazine', 'Conference'].includes(p.kind) ? p.kind : `Conference<small>${p.kind}</small>`;
-  const row = p => `<li id="p-${p.id}"><span class="yr">${p.year}</span><div><h3><button type="button" aria-expanded="false" aria-controls="x-${p.id}">${esc(p.title)}</button></h3><p class="au">${esc(p.authors)}</p></div><span class="type">${type(p)}</span><div class="meta">${esc(p.venue)}${p.note ? ', ' + esc(p.note) : ''}<br>${tags(p.themes)}${p.award ? `<br><span class="aw">${esc(p.award)}</span>` : ''}</div><div class="brief" id="x-${p.id}" hidden></div></li>`;
+  const row = p => `<li id="p-${p.id}"><div><h4><button type="button" aria-expanded="false" aria-controls="x-${p.id}">${esc(p.title)}</button></h4><p class="au">${esc(p.authors)}</p></div><span class="type">${type(p)}</span><div class="meta">${esc(p.venue)}${p.note ? ', ' + esc(p.note) : ''}<br>${tags(p.themes)}${p.award ? `<br><span class="aw">${esc(p.award)}</span>` : ''}</div><div class="brief" id="x-${p.id}" hidden></div></li>`;
   const brief = p => `<figure>${window.FIGURES[p.id]()}<figcaption>${esc(p.brief.caption)}</figcaption></figure><dl><dt>Question</dt><dd>${esc(p.brief.question)}</dd><dt>Idea</dt><dd>${esc(p.brief.idea)}</dd><dt>Finding</dt><dd>${esc(p.brief.finding)}</dd></dl><p class="full">${p.doi ? `<a href="https://doi.org/${esc(p.doi)}">Read the paper</a>` : 'The paper has no online link yet.'}</p>`;
   // One paper is open at a time. Choosing the open one again closes it.
   const toggle = id => {
@@ -127,7 +127,7 @@ const themeOptions = Object.entries(P.themes).map(([k, t]) => [k, t.name]);
     const q = fold($('q').value.trim()); open = '';
     const hits = P.publications.filter(p => (k === 'all' || p.domain === k || p.themes.includes(k) || (k === 'award' && p.award)) && fold([p.title, p.authors, p.venue, p.year, p.kind, ['Journal', 'Magazine'].includes(p.kind) ? '' : 'conference'].join(' ')).includes(q));
     $('paper-count').textContent = hits.length === P.publications.length ? '' : hits.length ? `${hits.length} of ${P.publications.length} papers` : 'No paper matches. Try another word or choose All.';
-    $('paper-list').innerHTML = hits.map(row).join('');
+    $('paper-list').innerHTML = [...new Set(hits.map(p => p.year))].map(y => `<section><div class="paper-head"><h3 class="yr">${y}</h3><span aria-hidden="true">Type</span><span aria-hidden="true">Venue</span></div><ol>${hits.filter(p => p.year === y).map(row).join('')}</ol></section>`).join('');
   };
   const pick = buttons($('paper-filter'), [['all', 'All'], ['wired', 'Wired'], ['wireless', 'Wireless'], ...themeOptions, ['award', 'Awarded']], v => { k = v; show(); });
   $('q').oninput = show; show();
