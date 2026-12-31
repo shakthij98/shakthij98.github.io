@@ -144,7 +144,6 @@ const themeOptions = Object.entries(P.themes).map(([k, t]) => [k, t.name]);
   if (location.hash.startsWith('#p-')) visit(location.hash.slice(3));
 }
 $('split-refs').innerHTML = ['tnsm21', 'globecom20'].map(ref).join(', ') + '.'; $('sat-refs').innerHTML = ref('fnwf26') + '.';
-$('ask-list').innerHTML = P.questions.map(x => `<li><b>${esc(x.q)}</b>${ref(x.pub)}</li>`).join('');
 
 /* CV */
 $('mail').innerHTML = `<a class="btn line" href="mailto:${esc(P.email)}">Email me</a>`;
