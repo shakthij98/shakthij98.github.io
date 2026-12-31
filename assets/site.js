@@ -127,10 +127,11 @@ const themeOptions = Object.entries(P.themes).map(([k, t]) => [k, t.name]);
 $('ask-list').innerHTML = P.questions.map(x => `<li><b>${esc(x.q)}</b>${ref(x.pub)}</li>`).join('');
 
 /* CV */
+$('mail').innerHTML = `<a class="btn line" href="mailto:${esc(P.email)}">Email me</a>`;
 $('exp').innerHTML = P.experience.map(j => `<article class="job"><b>${esc(j.role)}</b><p>${esc(j.org)}</p><p class="small">${esc(j.from)} to ${esc(j.to)}</p><ul>${j.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul></article>`).join('');
 $('edu').innerHTML = P.education.map(j => `<article class="job"><b>${esc(j.degree)}</b><p>${esc(j.org)}</p><p class="small">${esc(j.from)} to ${esc(j.to)}. ${esc(j.note)}</p></article>`).join('');
 $('awards').innerHTML = P.awards.map(a => `<li><span class="y">${esc(a.year)}</span><span><b>${esc(a.name)}</b>${esc(a.for)}</span></li>`).join('');
 $('skills').innerHTML = P.skills.map(s => `<dt>${esc(s.name)}</dt><dd>${esc(s.items.join(', '))}</dd>`).join('');
-$('links').innerHTML = Object.entries(P.links).map(([n, u]) => `<a href="${esc(u)}">${esc(n)}</a>`).join('');
+$('links').innerHTML = `<a href="mailto:${esc(P.email)}">${esc(P.email)}</a>` + Object.entries(P.links).map(([n, u]) => `<a href="${esc(u)}">${esc(n)}</a>`).join('');
 if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }

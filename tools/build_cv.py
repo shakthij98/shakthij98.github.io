@@ -1,10 +1,10 @@
 """Build the ATS-friendly CV (one column, plain text, standard headings) from data/profile.js.
 
   pip install reportlab
-  python tools/build_cv.py                       -> cv/Shakthivelu_Janardhanan_CV.pdf (no private contact details)
-  python tools/build_cv.py --private contact.json -> cv/private/... with e-mail and phone; never committed
+  python tools/build_cv.py                       -> cv/Shakthivelu_Janardhanan_CV.pdf (with the public e-mail from profile.js)
+  python tools/build_cv.py --private contact.json -> cv/private/... that also has the phone number; never committed
 
-contact.json: {"email": "...", "phone": "..."}
+contact.json: {"phone": "..."}
 """
 import argparse, json, pathlib, sys
 from xml.sax.saxutils import escape
@@ -18,7 +18,7 @@ from reportlab.platypus import HRFlowable, KeepTogether, Paragraph, SimpleDocTem
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 arg = argparse.ArgumentParser()
-arg.add_argument("--private", help="JSON file with e-mail and phone")
+arg.add_argument("--private", help="JSON file with the phone number")
 arg = arg.parse_args()
 P = json.loads((ROOT / "data/profile.js").read_text("utf-8").split("=", 1)[1].strip().rstrip(";"))
 
@@ -42,10 +42,9 @@ link = lambda url, text: f'<a href="{escape(url, {chr(34): "&quot;"})}" color="#
 short = lambda u: u.split("//")[1].removeprefix("www.").rstrip("/")
 
 out = [Paragraph(P["name"], name), Paragraph(escape(P["headline"]), body)]
-contact = [P["location"]]
+contact = [P["location"], link("mailto:" + P["email"], P["email"])]
 if arg.private:
     c = json.loads(pathlib.Path(arg.private).read_text("utf-8"))
-    contact += [link("mailto:" + c["email"], c["email"])] if c.get("email") else []
     contact += [c["phone"]] if c.get("phone") else []
 out.append(Paragraph(" | ".join(contact), body))
 out.append(Paragraph(" | ".join(link(P["links"][k], short(P["links"][k]).split("&")[0]) for k in ("LinkedIn", "GitHub", "Google Scholar")), body))

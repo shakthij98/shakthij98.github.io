@@ -1,6 +1,7 @@
 window.PROFILE = {
   "name": "Shakthivelu Janardhanan",
   "location": "Munich, Germany",
+  "email": "shakthij98@gmail.com",
   "headline": "PhD candidate in network reliability, Technical University of Munich",
   "links": {
     "LinkedIn": "https://www.linkedin.com/in/shakthij98/",

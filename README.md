@@ -28,7 +28,7 @@ pip install reportlab
 python tools/build_cv.py
 ```
 
-`python tools/build_cv.py --private contact.json` makes a copy with e-mail and phone for job applications. It lands in `cv/private/`, which git ignores.
+`python tools/build_cv.py --private contact.json` makes a copy with the phone number for job applications. It lands in `cv/private/`, which git ignores.
 
 ## Credits
 

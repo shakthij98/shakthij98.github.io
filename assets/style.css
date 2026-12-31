@@ -13,7 +13,7 @@ a{color:inherit;text-underline-offset:.18em}a:hover{text-decoration-thickness:2p
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}.dark :focus-visible,.hero :focus-visible{outline-color:currentColor}
 .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:10px;z-index:9}
 .band{padding:clamp(48px,5.6vw,84px) max(16px,calc((100vw - 1240px)/2),4vw)}
-.head{display:grid;gap:14px;margin-bottom:32px;max-width:760px}.head p{max-width:62ch}
+.head{display:grid;gap:14px;margin-bottom:32px;max-width:760px}.head p{max-width:62ch}#cv .head p{display:flex;flex-wrap:wrap;gap:12px}
 .small{font-size:15px;color:var(--soft)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 20px;border:2px solid var(--ink);background:var(--ink);color:#fff;font:inherit;font-weight:650;text-decoration:none;border-radius:6px;cursor:pointer;white-space:nowrap}
 .btn:hover{background:var(--blue);border-color:var(--blue)}
