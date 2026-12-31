@@ -38,6 +38,7 @@ a{color:inherit;text-underline-offset:.18em}a:hover{text-decoration-thickness:2p
 .puzzle{display:grid;grid-template:"map ask" auto "map state" 1fr/minmax(0,1.5fr) minmax(0,1fr);border-radius:10px;overflow:hidden;background:#fff}
 .puzzle-ask,.puzzle-state{background:var(--deep);color:#fff;padding:28px 24px}.puzzle-ask{grid-area:ask;display:grid;gap:12px}.puzzle-state{grid-area:state;padding-top:0}
 .puzzle h2{font-size:clamp(23px,2vw,27px);line-height:1.15}
+#hero-status u{text-underline-offset:.2em;text-decoration-thickness:2px}
 #hero-status{font-weight:650;border-top:1px solid #5d83ab;padding-top:18px}.puzzle .link{margin-top:8px}
 .puzzle :focus-visible{outline-color:currentColor}
 .hero-map{grid-area:map;padding:14px 10px}.hero-map svg{width:100%;height:auto;max-height:calc(100svh - 190px);display:block;min-height:420px}

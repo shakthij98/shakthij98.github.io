@@ -25,10 +25,10 @@ const themeOptions = Object.entries(P.themes).map(([k, t]) => [k, t.name]);
     if (path) msg = (n ? `${n} ${n > 1 ? 'cities' : 'city'} offline. ` : '') + `Traffic now runs through ${list(path.slice(1, -1))}.`;
     else {
       const minimal = [...off].every(x => { const s = new Set(off); s.delete(x); return !cutOff(s); });
-      msg = minimal ? `Cut off by ${list([...off])}. That is a minimal cut set: bring back any one of them and traffic flows again.` + (n > 2 ? ' Two cities can do it, though.' : ' Much of my research starts here.')
-        : `Cut off, with ${n} cities offline. Not all of them were needed.`;
+      msg = minimal ? `Cut off by ${list([...off])}. That is a <u>minimal cut set</u>: bring back any one of them and traffic flows again.` + (n > 2 ? ' Two cities can do it, though.' : ' Much of my research starts here.')
+        : `Cut off. The ${n} cities form a <u>cut set</u>. Not all of them were needed.`;
     }
-    $('hero-status').textContent = msg; $('hero-reset').style.visibility = n ? 'visible' : 'hidden'; paint({ off, path });
+    $('hero-status').innerHTML = msg; $('hero-reset').style.visibility = n ? 'visible' : 'hidden'; paint({ off, path });
   };
   $('hero-reset').onclick = () => { off.clear(); show(); };
   show();
