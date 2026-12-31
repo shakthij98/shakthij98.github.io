@@ -20,7 +20,8 @@ const fromSplit = splitters.map(c => ways(c)), fromPow = stations.map(s => ways(
 // Cable from the closest source to one of the given crossings.
 const cable = (src, ends) => { const o = src.flatMap((w, k) => ends.map(n => ({ k, n, len: w.d[n] }))).sort((a, b) => a.len - b.len)[0]; return { k: o.k, path: src[o.k].to(o.n) }; };
 const homes = streets.map((ends, e) => ({ e, fiber: cable(fromSplit, ends), power: cable(fromPow, ends).path })), officePower = offices.map(n => cable(fromPow, [n]).path);
-// Main fiber of each area: one route, two routes to one office (Type A), or one route to each of two offices (Type B).
+// Main fiber of each area. ITU-T G.Sup51: Type A doubles the feeder fiber only. Type B doubles the feeder fiber and the OLT, which may
+// stand in another office (dual parenting, drawn here). The splitter stays single in both.
 const main = { none: [], A: [], B: [] };
 splitters.forEach(c => { const one = ways(offices[0]).to(c), avoid = size.map((s, i) => one.includes(i) ? s + 5000 : s); main.none.push([one]); main.A.push([one, ways(offices[0], avoid).to(c)]); main.B.push([one, ways(offices[1], avoid).to(c)]); });
 const extra = k => (main[k].flat(2).reduce((s, i) => s + size[i], 0) - main.none.flat(2).reduce((s, i) => s + size[i], 0)) / 1000; // 100 units on the map are 100 m
@@ -60,10 +61,10 @@ function show() {
   $('acc-n').textContent = n; $('acc-dig').value = n;
   $('acc-t').textContent = `${up} of ${homes.length} homes are online`;
   const why = !n ? '' : power ? `${cut} lost their fiber, ${dark} only their power. ` : `${cut} lost their fiber. `;
-  $('acc-p').textContent = why + { none: 'Each area hangs on one fiber route.', A: 'Each area has a second route to the same office.', B: 'Each area has a second route, to another office.' }[plan];
+  $('acc-p').textContent = why + { none: 'Each area hangs on one fiber route.', A: 'Each area has a backup route to the same office.', B: 'Each area has a backup route to a second OLT, the fiber equipment in another office.' }[plan];
   const mean = average(plan, power, n), best = average('B', power, n), a = extra('A').toFixed(1), b = extra('B').toFixed(1);
-  $('acc-tiles').innerHTML = window.tile('Homes online on average', mean + '%', '', !n ? 'Nothing is broken yet' : plan === 'B' ? 'The best of the three plans' : `${best - mean} points below a second office`, verdict(best - mean))
-    + window.tile('Extra fiber for the backup', { none: 'None', A: a + ' km', B: b + ' km' }[plan], '', { none: 'But no backup either', A: `More than the ${b} km for a second office`, B: `Less than the ${a} km for a second route` }[plan], { none: 'bad', A: 'fair', B: 'good' }[plan]);
+  $('acc-tiles').innerHTML = window.tile('Homes online on average', mean + '%', '', !n ? 'Nothing is broken yet' : plan === 'B' ? 'The best of the three plans' : `${best - mean} points below Type B`, verdict(best - mean))
+    + window.tile('Extra fiber for the backup', { none: 'None', A: a + ' km', B: b + ' km' }[plan], '', { none: 'But no backup either', A: `More than the ${b} km for Type B`, B: `Less than the ${a} km for Type A` }[plan], { none: 'bad', A: 'fair', B: 'good' }[plan]);
 }
 const slide = () => { dug = new Set(order.slice(0, +$('acc-dig').value)); show(); };
 const stop = window.LAB.play($('acc-dig'), $('acc-play'), 8);

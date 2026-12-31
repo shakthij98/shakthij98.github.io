@@ -142,18 +142,18 @@
     </div>
 
     <div class="demo-panel" id="demo-acc" role="tabpanel" aria-labelledby="tab-acc" hidden>
-      <div class="demo-head"><h3>What if someone digs up the street?</h3><p>Fiber and power cables lie under the same streets, and a home needs both. Choose a backup for the fiber, then dig. Red homes are offline, and a bolt means that only the power is missing.</p></div>
+      <div class="demo-head"><h3>What if someone digs up the street?</h3><p>Fiber and power cables lie under the same streets, and a home needs both. Choose how to protect the fiber, then dig. Red homes are offline, and a bolt means that only the power is missing.</p></div>
       <div class="sat-grid map-grid">
         <div id="acc-scene" class="scene"></div>
         <p class="legend key"><span><i class="sw-main"></i>Fiber</span><span id="acc-key-b"><i class="sw-back"></i>Backup fiber</span><span id="acc-key-p"><i class="sw-p"></i>Power cable</span></p>
         <div class="effect">
           <div class="says" role="status"><h4 id="acc-t"></h4><p id="acc-p"></p></div>
-          <div class="pickone"><p id="acc-plan-l"><b>Backup</b></p><div class="filters" id="acc-plan" role="group" aria-labelledby="acc-plan-l"><button type="button" data-k="none">None</button><button type="button" data-k="A">Second route</button><button type="button" data-k="B">Second office</button></div></div>
+          <div class="pickone"><p id="acc-plan-l"><b>Protection</b></p><div class="filters" id="acc-plan" role="group" aria-labelledby="acc-plan-l"><button type="button" data-k="none">Unprotected</button><button type="button" data-k="A">Backup route (Type A)</button><button type="button" data-k="B">Backup OLT (Type B)</button></div></div>
           <label for="acc-dig"><span>Streets dug up: <output id="acc-n" for="acc-dig"></output> (or tap a street)</span><input type="range" id="acc-dig" min="0" max="6" step="1" value="2"></label>
           <div class="row"><button type="button" class="btn" id="acc-play">Play the test</button><button type="button" class="btn line" id="acc-power"></button></div>
         </div>
         <dl class="tiles" id="acc-tiles"></dl>
-        <p><b>What our paper found.</b> Looking at the fiber alone shows only half of the picture, because homes and offices also need power. Fiber to the home with a second office (Type B protection) was the most robust and cost-effective plan. It needed 2% less fiber than a second route to the same office (Type A).</p>
+        <p><b>What our paper found.</b> Looking at the fiber alone shows only half of the picture, because homes and offices also need power. Fiber to the home with a backup OLT (Type B) was the most robust and cost-effective plan. It needed 2% less fiber than a backup route (Type A).</p>
         <p><b>Current work.</b> I am building new topologies with street layouts, based on the low and medium voltage grids of <a href="https://simbench.de/en/">SimBench</a>, for planning optical access and electrical networks.</p>
       </div>
       <p class="small"><b>The numbers are for comparison only. The actual results are in the paper.</b> The town is made up. The averages are over 300 random orders of dug-up streets, calculated on this page. Read more: <span id="acc-refs"></span></p>
