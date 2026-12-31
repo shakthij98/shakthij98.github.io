@@ -103,7 +103,7 @@ window.PROFILE = {
       { "title": "Fiber access and the power grid", "demo": "demo-acc", "themes": ["resilience", "planning"], "text": "Fiber to the home still needs electricity. This planning study fails streets in both networks and compares protection schemes.", "pubs": ["icton25c"] },
       { "title": "Street layouts for fiber and power", "themes": ["planning"], "text": "Work in progress: new topologies with street layouts, based on the low and medium voltage grids of SimBench, for planning optical access and electrical networks.", "pubs": [] },
       { "title": "Failure recovery in the cloud", "themes": ["availability", "resilience"], "text": "Work in progress: how deployments that span several cloud zones on AWS and SAP recover when one zone fails.", "pubs": [] },
-      { "title": "Routing across several networks", "themes": ["availability"], "text": "Finding the most available route across networks whose operators keep their details private.", "pubs": ["fnwf26md"] }
+      { "title": "Multi-domain routing", "themes": ["availability"], "text": "Finding the most available route across networks whose operators keep their details private.", "pubs": ["fnwf26md"] }
     ],
     "wireless": [
       { "title": "Satellite and 5G, working as one", "demo": "demo-sat", "themes": ["availability", "resilience"], "text": "What Multipath TCP does when the satellite or the 5G link drops: five congestion control algorithms and four schedulers, tested in emulation with Airbus.", "pubs": ["fnwf26"] },
