@@ -102,7 +102,7 @@ window.PROFILE = {
       { "title": "Routing and buying at the same time", "themes": ["availability", "planning"], "text": "Zohra chooses the routes and the manufacturers together, so the budget buys the most availability.", "pubs": ["cqr23"] },
       { "title": "Fiber access and the power grid", "themes": ["resilience", "planning"], "text": "Fiber to the home still needs electricity. This planning study fails streets in both networks and compares protection schemes.", "pubs": ["icton25c"] },
       { "title": "Failure recovery in the cloud", "themes": ["availability", "resilience"], "text": "Work in progress: how deployments that span several cloud zones on AWS and SAP recover when one zone fails.", "pubs": [] },
-      { "title": "Routing across several networks", "themes": ["availability", "sovereignty"], "text": "Finding the most available route across networks whose operators keep their details private. Work in progress: keeping that traffic sovereign too.", "pubs": ["fnwf26md"] }
+      { "title": "Routing across several networks", "themes": ["availability"], "text": "Finding the most available route across networks whose operators keep their details private.", "pubs": ["fnwf26md"] }
     ],
     "wireless": [
       { "title": "Satellite and 5G, working as one", "demo": "demo-sat", "themes": ["availability", "resilience"], "text": "What Multipath TCP does when the satellite or the 5G link drops: five congestion control algorithms and four schedulers, tested in emulation with Airbus.", "pubs": ["fnwf26"] },
