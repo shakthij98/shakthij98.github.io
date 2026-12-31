@@ -1,1 +1,39 @@
 # shakthij98.github.io
+
+Personal website and CV of Shakthivelu Janardhanan. Plain HTML, CSS and JavaScript: no build step, no external requests, no tracking.
+
+## See it on your computer
+
+Download the repository and double-click `index.html`. To run it as a local server instead:
+
+```
+python -m http.server 8000
+```
+
+Then open http://localhost:8000.
+
+## Change something
+
+| What | Where |
+| --- | --- |
+| All text: CV, projects, tools, papers, awards | `data/profile.js` |
+| Colors and layout | `assets/style.css` |
+| City map, cut sets and routes | `assets/network.js` |
+| Demo menu and the good/bad tiles | `assets/demos.js` |
+| RAN demo | `assets/split.js` |
+| Satellite-RAN demo | `assets/satellite.js` |
+| Sovereignty demo, paper list, contact menu, filters | `assets/site.js` |
+| Drawings in the paper drop-downs (the words are in `data/profile.js`, `brief`) | `assets/figures.js` |
+
+After changing `data/profile.js`, rebuild the PDF so it matches the page:
+
+```
+pip install reportlab
+python tools/build_cv.py
+```
+
+`python tools/build_cv.py --private contact.json` makes a copy with the phone number for job applications. It lands in `cv/private/`, which git ignores.
+
+## Credits
+
+Topology: "nobel-germany" from [SNDlib](https://sndlib.put.poznan.pl/). Typeface: [Archivo](https://github.com/Omnibus-Type/Archivo), SIL Open Font License (`assets/fonts/OFL.txt`).

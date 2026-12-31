@@ -1,0 +1,7 @@
+# Private contact details and the CV that contains them never go into this repository.
+contact.json
+cv/private/
+# Papers stay out: their copyright belongs to the publishers.
+papers/
+__pycache__/
+.DS_Store
