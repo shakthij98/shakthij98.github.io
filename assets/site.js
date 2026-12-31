@@ -143,7 +143,7 @@ const themeOptions = Object.entries(P.themes).map(([k, t]) => [k, t.name]);
   document.addEventListener('click', e => { const a = e.target.closest('a[href^="#p-"]'); if (a) visit(a.hash.slice(3)); });
   if (location.hash.startsWith('#p-')) visit(location.hash.slice(3));
 }
-$('split-refs').innerHTML = ['tnsm21', 'globecom20'].map(ref).join(', ') + '.'; $('sat-refs').innerHTML = ref('fnwf26') + '.';
+$('split-refs').innerHTML = ['tnsm21', 'globecom20'].map(ref).join(', ') + '.'; $('sat-refs').innerHTML = ref('fnwf26') + '.'; $('rail-refs').innerHTML = ref('icsrs24') + '.'; $('acc-refs').innerHTML = ref('icton25c') + '.';
 
 /* CV */
 $('mail').innerHTML = `<a class="btn line" href="mailto:${esc(P.email)}">Email me</a>`;
