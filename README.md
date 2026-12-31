@@ -1,6 +1,6 @@
 # shakthij98.github.io
 
-Personal website and CV of Shakthivelu Janardhanan. Plain HTML, CSS and JavaScript: no build step, no external requests, no tracking.
+Personal website and CV of Shakthivelu Janardhanan. Plain HTML, CSS, and JavaScript: no build step, no external requests, no tracking.
 
 ## See it on your computer
 
@@ -18,7 +18,7 @@ Then open http://localhost:8000.
 | --- | --- |
 | All text: CV, projects, tools, papers, awards | `data/profile.js` |
 | Colors and layout | `assets/style.css` |
-| City map, cut sets and routes | `assets/network.js` |
+| City map, cut sets, and routes | `assets/network.js` |
 | Demo menu, the good/bad tiles, the line charts | `assets/demos.js` |
 | RAN demo | `assets/split.js` |
 | Satellite-RAN demo | `assets/satellite.js` |

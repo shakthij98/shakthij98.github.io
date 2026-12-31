@@ -57,7 +57,7 @@ const themeOptions = Object.entries(P.themes).map(([k, t]) => [k, t.name]);
   const scenes = [
     { s: 5, t: 'A network is bought, not just built', p: 'Seventeen cities, 26 fiber links. Traffic from Hamburg to Munich takes the shortest way.', v: { path: run() } },
     { s: 6, t: 'Three manufacturers share the job', p: 'Brand A is the favorite, so it gets the six busiest hubs. B and C fill in the rest.', v: { who: hubs, path: run() } },
-    { s: 7, t: 'Then brand A is gone', p: 'A ban, a bankruptcy or one bad software update can stop every A device on the same day.', v: { who: hubs, off: gone(hubs, 'A') }, m: lost },
+    { s: 7, t: 'Then brand A is gone', p: 'A ban, a bankruptcy, or one bad software update can stop every A device on the same day.', v: { who: hubs, off: gone(hubs, 'A') }, m: lost },
     { s: 7, t: 'The weak spots are cut sets', p: 'Lose Frankfurt and Nuremberg together and Hamburg cannot reach Munich. Both came from A, so one failure took out both.', v: { who: hubs, cut: ['Frankfurt', 'Nuremberg'] } },
     { s: 7, t: 'Same brands, placed differently', p: 'Now no cut set, for any pair of cities, belongs to a single manufacturer. Nobody bought more equipment.', v: { who: good, cut: ['Frankfurt', 'Nuremberg'], path: run() } },
     ...['A', 'B', 'C'].map((m, i) => ({ s: i ? 2.5 : 4, t: `Take away ${m}`, p: 'Every city that is still running can reach every other one.', v: { who: good, off: gone(good, m), path: ['Hamburg', 'Munich'].some(c => good[c] === m) ? null : run(gone(good, m)) }, m: NET.pairs(gone(good, m)) })),
