@@ -13,7 +13,7 @@
 <header class="nav">
   <a class="brand" href="#top">Shakthivelu Janardhanan</a>
   <nav aria-label="Sections">
-    <a href="#work">Work</a><a href="#demo">Demo</a><a href="#tools">Open source</a><a href="#papers">Papers</a><a href="#cv">CV</a>
+    <a href="#work">Work</a><a href="#demo">Demos</a><a href="#tools">Open source</a><a href="#papers">Papers</a><a href="#cv">CV</a>
   </nav>
   <a class="btn small" href="cv/Shakthivelu_Janardhanan_CV.pdf" download>Download CV</a>
 </header>
@@ -24,7 +24,7 @@
     <h1>Shakthivelu Janardhanan</h1>
     <p class="lead">I design networks that stay up, recover when parts fail, and don’t depend on a single manufacturer.</p>
     <p>PhD candidate in network reliability at the Technical University of Munich, finishing in 2027. My work covers fiber and data center networks, 5G and satellite links, and the open-source tools to measure them.</p>
-    <p class="actions"><a class="btn" href="cv/Shakthivelu_Janardhanan_CV.pdf" download>Download CV (PDF)</a><a class="btn line" href="#demo">Watch the demo</a></p>
+    <p class="actions"><a class="btn" href="cv/Shakthivelu_Janardhanan_CV.pdf" download>Download CV (PDF)</a><a class="btn line" href="#demo">Try the demos</a></p>
     <div class="puzzle">
       <h2>Can you cut Hamburg off from Munich?</h2>
       <p>Tap cities to take them offline. Two are enough, if you pick the right two.</p>
@@ -42,13 +42,13 @@
   <div class="two">
     <div class="side wired">
       <div class="side-head"><h3>Wired</h3><p>Core, data center, rail and fiber access networks</p>
-        <svg viewBox="0 0 320 150" aria-hidden="true" preserveAspectRatio="xMaxYMin meet"><g fill="none" stroke-width="9"><path d="M150 46C220 46 220 10 330 10" stroke="#1457d9"/><path d="M150 46C220 46 220 34 330 34" stroke="#ffd21f"/><path d="M150 46C220 46 220 60 330 60" stroke="#fff"/><path d="M150 46C220 46 220 86 330 86" stroke="#00806a"/><path d="M150 46C220 46 220 112 330 112" stroke="#d7263d"/><path d="M150 46C220 46 220 138 330 138" stroke="#14202b"/></g><path d="M-900 46H156" stroke="#14202b" stroke-width="46"/><path d="M-900 34H156" stroke="#33485a" stroke-width="6"/><ellipse cx="156" cy="46" rx="8" ry="23" fill="#33485a"/></svg>
+        <svg viewBox="0 0 320 150" aria-hidden="true" preserveAspectRatio="xMaxYMin meet"><g fill="none" stroke-width="9"><path d="M150 46C220 46 220 10 330 10" stroke="#2a66a5"/><path d="M150 46C220 46 220 34 330 34" stroke="#c5dcee"/><path d="M150 46C220 46 220 60 330 60" stroke="#fff"/><path d="M150 46C220 46 220 86 330 86" stroke="#4d9aa3"/><path d="M150 46C220 46 220 112 330 112" stroke="#7c8fc4"/><path d="M150 46C220 46 220 138 330 138" stroke="#16293b"/></g><path d="M-900 46H156" stroke="#16293b" stroke-width="46"/><path d="M-900 34H156" stroke="#3f5b75" stroke-width="6"/><ellipse cx="156" cy="46" rx="8" ry="23" fill="#3f5b75"/></svg>
       </div>
       <div class="items" id="wired"></div>
     </div>
     <div class="side wireless">
       <div class="side-head"><h3>Wireless</h3><p>Satellite, 5G and sensor networks</p>
-        <svg viewBox="0 0 320 150" aria-hidden="true" preserveAspectRatio="xMaxYMid meet"><g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M196 52a44 44 0 0 0 26 60"/><path d="M170 44a72 72 0 0 0 42 96"/><path d="M144 36a100 100 0 0 0 46 126"/></g><g transform="rotate(24 262 48)"><rect x="204" y="34" width="38" height="28" fill="#1457d9"/><rect x="282" y="34" width="38" height="28" fill="#1457d9"/><path d="M216 34v28M229 34v28M294 34v28M307 34v28" stroke="#fff" stroke-width="2"/><rect x="246" y="28" width="32" height="40" rx="4" fill="#14202b"/><path d="M242 48h4M278 48h4" stroke="#14202b" stroke-width="6"/><path d="M250 74a13 9 0 0 0 24 0z" fill="#fff"/></g></svg>
+        <svg viewBox="0 0 320 150" aria-hidden="true" preserveAspectRatio="xMaxYMid meet"><g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M196 52a44 44 0 0 0 26 60"/><path d="M170 44a72 72 0 0 0 42 96"/><path d="M144 36a100 100 0 0 0 46 126"/></g><g transform="rotate(24 262 48)"><rect x="204" y="34" width="38" height="28" fill="#2a66a5"/><rect x="282" y="34" width="38" height="28" fill="#2a66a5"/><path d="M216 34v28M229 34v28M294 34v28M307 34v28" stroke="#fff" stroke-width="2"/><rect x="246" y="28" width="32" height="40" rx="4" fill="#16293b"/><path d="M242 48h4M278 48h4" stroke="#16293b" stroke-width="6"/><path d="M250 74a13 9 0 0 0 24 0z" fill="#fff"/></g></svg>
       </div>
       <div class="items" id="wireless"></div>
     </div>
@@ -82,6 +82,23 @@
   <p class="small">The numbers are calculated on this page for a 17-city German research topology (SNDlib). It illustrates the idea and is not a result from a paper. Read more: <span id="demo-refs"></span></p>
 </section>
 
+<section class="band split" id="split">
+  <div class="head"><h2>Where would you split a base station?</h2><p>A 5G base station is a chain of nine functions. Some can move from the antenna to a central building. Choose a line in the chain to split it there.</p></div>
+  <div class="split-grid">
+    <div class="stack" id="stack"></div>
+    <div class="effect">
+      <div id="scene"></div>
+      <label for="sp-pos">Move the phone<input type="range" id="sp-pos" min="0" max="100" value="50"></label>
+      <button type="button" class="btn line" id="sp-auto" aria-pressed="false">Let the network choose</button>
+      <div class="says" role="status"><h3 id="sp-t"></h3><p id="sp-p"></p></div>
+      <dl class="needs"><div><dt>Fiber load per cell</dt><dd id="sp-rate"></dd></div><div><dt>Longest delay allowed</dt><dd id="sp-delay"></dd></div></dl>
+      <div class="bar"><i id="sp-bar"></i></div>
+      <p class="small" id="sp-x"></p>
+    </div>
+  </div>
+  <p class="small">A simplified picture. Rates and delays are the downlink reference values of 3GPP TR 38.801 for a 100 MHz cell with 8 MIMO layers. “Let the network choose” shows the idea behind my work on dynamic splits: centralize only while it pays off. Read more: <span id="split-refs"></span></p>
+</section>
+
 <section class="band" id="tools">
   <div class="head"><h2>Open-source tools</h2><p>Everything I measure with is public, under the MIT license.</p></div>
   <div class="tools" id="tool-list"></div>
@@ -113,6 +130,7 @@
 <footer class="band dark"><p>Shakthivelu Janardhanan, Munich</p><p id="links"></p></footer>
 <script src="data/profile.js"></script>
 <script src="assets/network.js"></script>
+<script src="assets/split.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>

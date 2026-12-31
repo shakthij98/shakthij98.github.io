@@ -5,7 +5,7 @@ const pubs = Object.fromEntries(P.publications.map(p => [p.id, p]));
 const count = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
 const tags = t => t.map(k => `<span class="tag" style="--c:var(--${k})">${P.themes[k].name}</span>`).join(' ');
-const ref = id => { const p = pubs[id]; return `<a href="#p-${id}">${esc(p.venue.match(/\(([A-Z]+)\)/)?.[1] || p.venue)} ${p.year}</a>`; };
+const ref = id => { const p = pubs[id]; return `<a href="#p-${id}">${esc(p.venue.match(/\(([A-Za-z]+)\)$/)?.[1] || p.venue)} ${p.year}</a>`; };
 const buttons = (host, options, onPick) => {
   host.innerHTML = options.map(([k, name], i) => `<button type="button" data-k="${k}" aria-pressed="${!i}"${P.themes[k] ? ` style="--c:var(--${k})"` : ''}>${name}</button>`).join('');
   host.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b.dataset.k); });
@@ -39,7 +39,7 @@ const themeOptions = Object.entries(P.themes).map(([k, t]) => [k, t.name]);
   const show = k => {
     for (const side of ['wired', 'wireless']) {
       const w = P.work[side].filter(x => k === 'all' || x.themes.includes(k));
-      $(side).innerHTML = w.map(x => `<article class="item"><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p><p class="refs">${tags(x.themes)}${x.pubs.map(ref).join('')}</p></article>`).join('');
+      $(side).innerHTML = w.map(x => `<article class="item"><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p><p class="refs">${tags(x.themes)}${x.pubs.map(ref).join('')}${x.demo ? `<a href="#${x.demo}">Try the demo</a>` : ''}</p></article>`).join('');
     }
     $('work-line').textContent = k === 'all' ? '' : P.themes[k].line;
   };
@@ -93,14 +93,14 @@ const themeOptions = Object.entries(P.themes).map(([k, t]) => [k, t.name]);
 
 /* Tools */
 {
-  const box = (x, y, c = '#fff') => `<rect x="${x}" y="${y}" width="46" height="26" rx="3" fill="${c}" stroke="#14202b" stroke-width="3"/>`;
+  const box = (x, y, c = '#fff') => `<rect x="${x}" y="${y}" width="46" height="26" rx="3" fill="${c}" stroke="#16293b" stroke-width="3"/>`;
   const art = {
-    fastmcs: ['#3fd0d4', '<g stroke="#14202b" stroke-width="4"><path d="M50 75 120 35 200 35 270 75 200 115 120 115zM120 35 120 115M200 35 200 115" fill="none"/><g fill="#fff"><circle cx="50" cy="75" r="11"/><circle cx="120" cy="35" r="11"/><circle cx="120" cy="115" r="11"/><circle cx="270" cy="75" r="11"/></g><g fill="#c9222f"><circle cx="200" cy="35" r="13"/><circle cx="200" cy="115" r="13"/></g></g><path d="M200 4v142" stroke="#c9222f" stroke-width="5" stroke-dasharray="9 8"/>'],
-    pyrbd: ['#ffd21f', `<path d="M10 75h50M106 75h24v-32h20M130 75v32h20M196 43h24v32h20M196 107h24V75M286 75h26" fill="none" stroke="#14202b" stroke-width="4"/>${box(60, 62)}${box(150, 30)}${box(150, 94)}${box(240, 62)}`],
-    pyrbdpp: ['#ff8a2b', `<path d="M8 75h304" stroke="#14202b" stroke-width="4"/>${[40, 138, 236].map(x => `<path d="M${x - 12} 75V43h70v64h-70z" fill="#ff8a2b" stroke="#14202b" stroke-width="4"/>${box(x, 30)}${box(x, 94)}`).join('')}`],
-    pyrbd3: ['#1457d9', '<g fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M30 75 100 30 220 30 290 75" stroke="#ffd21f"/><path d="M30 75 290 75" stroke="#fff"/><path d="M30 75 100 120 220 120 290 75" stroke="#3fd0d4"/></g><g fill="#14202b" stroke="#fff" stroke-width="4"><circle cx="30" cy="75" r="13"/><circle cx="290" cy="75" r="13"/><circle cx="100" cy="30" r="9"/><circle cx="220" cy="30" r="9"/><circle cx="160" cy="75" r="9"/><circle cx="100" cy="120" r="9"/><circle cx="220" cy="120" r="9"/></g>'],
-    pyrobust: ['#14202b', Array.from({ length: 84 }, (_, i) => { const c = i % 14, r = i / 14 | 0, v = c / 13 * 1.25 + r / 5 * .45 - .15 + Math.sin(c * 3 + r * 5) * .04; return `<rect x="${20 + c * 20}" y="${15 + r * 20}" width="18" height="18" fill="${v < .3 ? '#3fd0d4' : v < .6 ? '#ffd21f' : v < .95 ? '#ff8a2b' : '#c9222f'}"/>`; }).join('')],
-    suite: ['#e4f7f7', '<rect x="50" y="18" width="220" height="150" rx="8" fill="#fff" stroke="#14202b" stroke-width="4"/><path d="M50 42h220M190 42v110" stroke="#14202b" stroke-width="4"/><g fill="#c9222f"><circle cx="64" cy="30" r="4"/><circle cx="77" cy="30" r="4" fill="#ffd21f"/><circle cx="90" cy="30" r="4" fill="#00806a"/></g><path d="M75 120 105 68 150 80 165 128 110 132z" fill="none" stroke="#1457d9" stroke-width="4"/><g fill="#1457d9"><circle cx="75" cy="120" r="8"/><circle cx="105" cy="68" r="8"/><circle cx="150" cy="80" r="8"/><circle cx="165" cy="128" r="8"/><circle cx="110" cy="132" r="8"/></g><path d="M204 64h50M204 84h34M204 104h44M204 124h26" stroke="#ff8a2b" stroke-width="9"/>']
+    fastmcs: ['#a9d6da', '<g stroke="#16293b" stroke-width="4"><path d="M50 75 120 35 200 35 270 75 200 115 120 115zM120 35 120 115M200 35 200 115" fill="none"/><g fill="#fff"><circle cx="50" cy="75" r="11"/><circle cx="120" cy="35" r="11"/><circle cx="120" cy="115" r="11"/><circle cx="270" cy="75" r="11"/></g><g fill="#9c3f5e"><circle cx="200" cy="35" r="13"/><circle cx="200" cy="115" r="13"/></g></g><path d="M200 4v142" stroke="#9c3f5e" stroke-width="5" stroke-dasharray="9 8"/>'],
+    pyrbd: ['#c5dcee', `<path d="M10 75h50M106 75h24v-32h20M130 75v32h20M196 43h24v32h20M196 107h24V75M286 75h26" fill="none" stroke="#16293b" stroke-width="4"/>${box(60, 62)}${box(150, 30)}${box(150, 94)}${box(240, 62)}`],
+    pyrbdpp: ['#8db7da', `<path d="M8 75h304" stroke="#16293b" stroke-width="4"/>${[40, 138, 236].map(x => `<path d="M${x - 12} 75V43h70v64h-70z" fill="#8db7da" stroke="#16293b" stroke-width="4"/>${box(x, 30)}${box(x, 94)}`).join('')}`],
+    pyrbd3: ['#2a66a5', '<g fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M30 75 100 30 220 30 290 75" stroke="#c5dcee"/><path d="M30 75 290 75" stroke="#fff"/><path d="M30 75 100 120 220 120 290 75" stroke="#a9d6da"/></g><g fill="#16293b" stroke="#fff" stroke-width="4"><circle cx="30" cy="75" r="13"/><circle cx="290" cy="75" r="13"/><circle cx="100" cy="30" r="9"/><circle cx="220" cy="30" r="9"/><circle cx="160" cy="75" r="9"/><circle cx="100" cy="120" r="9"/><circle cx="220" cy="120" r="9"/></g>'],
+    pyrobust: ['#16293b', Array.from({ length: 84 }, (_, i) => { const c = i % 14, r = i / 14 | 0, v = c / 13 * 1.25 + r / 5 * .45 - .15 + Math.sin(c * 3 + r * 5) * .04; return `<rect x="${20 + c * 20}" y="${15 + r * 20}" width="18" height="18" fill="${v < .3 ? '#a9d6da' : v < .6 ? '#c5dcee' : v < .95 ? '#8db7da' : '#9c3f5e'}"/>`; }).join('')],
+    suite: ['#edf4fa', '<rect x="50" y="18" width="220" height="150" rx="8" fill="#fff" stroke="#16293b" stroke-width="4"/><path d="M50 42h220M190 42v110" stroke="#16293b" stroke-width="4"/><g fill="#9c3f5e"><circle cx="64" cy="30" r="4"/><circle cx="77" cy="30" r="4" fill="#c5dcee"/><circle cx="90" cy="30" r="4" fill="#4d9aa3"/></g><path d="M75 120 105 68 150 80 165 128 110 132z" fill="none" stroke="#2a66a5" stroke-width="4"/><g fill="#2a66a5"><circle cx="75" cy="120" r="8"/><circle cx="105" cy="68" r="8"/><circle cx="150" cy="80" r="8"/><circle cx="165" cy="128" r="8"/><circle cx="110" cy="132" r="8"/></g><path d="M204 64h50M204 84h34M204 104h44M204 124h26" stroke="#8db7da" stroke-width="9"/>']
   };
   $('tool-list').innerHTML = P.tools.map(t => `<article class="tool"><svg viewBox="0 0 320 150" aria-hidden="true"><rect width="320" height="150" fill="${art[t.id][0]}"/>${art[t.id][1]}</svg><h3>${esc(t.name)}</h3><p class="small">${esc(t.lang)}</p><p>${esc(t.text)}</p>${t.install ? `<code>${esc(t.install)}</code>` : ''}<p class="refs"><a href="${esc(t.repo)}">GitHub</a>${ref(t.pub)}</p></article>`).join('');
 }
@@ -124,6 +124,7 @@ const themeOptions = Object.entries(P.themes).map(([k, t]) => [k, t.name]);
   // A link to a paper that is filtered out has to bring it back first.
   document.addEventListener('click', e => { const a = e.target.closest('a[href^="#p-"]'); if (a && !document.getElementById(a.hash.slice(1))) { $('q').value = ''; pick('all'); } });
 }
+$('split-refs').innerHTML = ['tnsm21', 'globecom20'].map(ref).join(', ') + '.';
 $('ask-list').innerHTML = P.questions.map(x => `<li><b>${esc(x.q)}</b>${ref(x.pub)}</li>`).join('');
 
 /* CV */

@@ -19,7 +19,8 @@ Then open http://localhost:8000.
 | All text: CV, projects, tools, papers, awards | `data/profile.js` |
 | Colors and layout | `assets/style.css` |
 | City map, cut sets and routes | `assets/network.js` |
-| Demo scenes, filters, page logic | `assets/site.js` |
+| Base station split demo | `assets/split.js` |
+| Manufacturer demo, filters, page logic | `assets/site.js` |
 
 After changing `data/profile.js`, rebuild the PDF so it matches the page:
 

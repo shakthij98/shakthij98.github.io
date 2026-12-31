@@ -50,7 +50,7 @@ window.PROFILE = {
       "org": "University of Catania, Italy",
       "from": "May 2018", "to": "July 2018",
       "points": [
-        "Worked on body area networks and USRPs to build a first testbed for wireless research.",
+        "Worked on body area networks and USRPs to build a first testbed for wireless research. Co-author of a WiMob 2019 paper on a body area network for healthcare monitoring.",
         "Worked on NB-IoT, LoRaWAN and Sigfox to maximize coverage and efficiency."
       ]
     },
@@ -91,7 +91,7 @@ window.PROFILE = {
   },
   "work": {
     "wired": [
-      { "title": "Measuring sovereignty in core networks", "themes": ["sovereignty"], "text": "Three ways to score how much a network depends on its manufacturers, and optimizers that place equipment to keep that dependency low.", "pubs": ["comag26", "tr25", "icton24"] },
+      { "title": "Measuring sovereignty in core networks", "demo": "demo", "themes": ["sovereignty"], "text": "Three ways to score how much a network depends on its manufacturers, and optimizers that place equipment to keep that dependency low.", "pubs": ["comag26", "tr25", "icton24"] },
       { "title": "Availability and sovereignty together", "themes": ["availability", "sovereignty"], "text": "Iroh finds the critical nodes, gives them more reliable equipment, and spreads them across manufacturers, within a budget.", "pubs": ["access26"] },
       { "title": "Open nodes, down to the subcomponent", "themes": ["sovereignty"], "text": "Two switches from different brands can share the same chip. This work looks for the hidden dependency inside the box.", "pubs": ["fnwf24"] },
       { "title": "Data centers", "themes": ["availability", "sovereignty"], "text": "Which switch parts bring a data center down, and how to arrange manufacturers across common topologies.", "pubs": ["dsa23", "icsrs22", "drcn22"] },
@@ -104,7 +104,8 @@ window.PROFILE = {
     "wireless": [
       { "title": "Satellite and 5G, working as one", "themes": ["availability", "resilience"], "text": "What Multipath TCP does when the satellite or the 5G link drops: five congestion control algorithms and four schedulers, tested in emulation with Airbus.", "pubs": ["fnwf26"] },
       { "title": "Sovereignty in satellite networks", "themes": ["sovereignty"], "text": "A research stay at Airbus Research and Technology on which dependencies matter in next-generation satellite networks.", "pubs": [] },
-      { "title": "5G radio access that adapts", "themes": [], "text": "Moving radio processing between the antenna site and a central unit as interference changes, on operator-grade hardware.", "pubs": ["tnsm21", "globecom20"] },
+      { "title": "5G base stations that adapt", "themes": [], "demo": "split", "text": "Flexible functional splits: moving radio processing between the antennas and a central unit as interference changes, evaluated on operator-grade hardware.", "pubs": ["tnsm21", "globecom20"] },
+      { "title": "Body area network for healthcare", "themes": [], "text": "Body sensors report through an ordinary smart watch, and computers at the network edge spot anomalies and raise alerts early. Built and tested as a real system.", "pubs": ["wimob19"] },
       { "title": "5G testbed", "themes": [], "text": "Flexible functional splits in a working 5G base station, built with software radios and srsRAN at TUM.", "pubs": [] },
       { "title": "Sensor networks and low-power radio", "themes": [], "text": "A sensor network for healthier desks at TUM, and coverage studies with NB-IoT, LoRaWAN and Sigfox in Catania.", "pubs": [] }
     ]
@@ -126,7 +127,7 @@ window.PROFILE = {
     { "id": "fnwf26", "title": "Investigating Failure Recovery in Multipath TCP in Terrestrial-Non-Terrestrial Integrated Networks", "authors": "S. Janardhanan, W. Kellerer, C. Mas-Machuca, A. Baltaci, D. Schupke", "venue": "IEEE Future Networks World Forum (FNWF)", "year": 2026, "kind": "Conference", "domain": "wireless", "themes": ["availability", "resilience"], "selected": true },
     { "id": "tr25", "title": "Network Sovereignty: A Novel Metric and Its Application on Network Design", "authors": "S. Janardhanan, M. Samonaki, P. E. Heegaard, W. Kellerer, C. Mas-Machuca", "venue": "IEEE Transactions on Reliability", "year": 2025, "doi": "10.1109/TR.2024.3434560", "kind": "Journal", "domain": "wired", "themes": ["sovereignty"], "selected": true },
     { "id": "fnwf25", "title": "Leveraging Minimal Path Sets for Reliability Block Diagram Evaluation", "authors": "S. Janardhanan, Y. Chen, W. Kellerer, C. Mas-Machuca", "venue": "IEEE Future Networks World Forum (FNWF)", "year": 2025, "doi": "10.1109/FNWF66845.2025.11317672", "kind": "Conference", "domain": "wired", "themes": ["resilience"] },
-    { "id": "wue25", "title": "Investigating the Correlation between Minimal Cut Set and Flow Availabilities", "authors": "S. Janardhanan, A. I. Gómez Ryfka, C. Mas-Machuca", "venue": "Würzburg Workshop on 6G Networks (WueWoWas)", "year": 2025, "award": "Best student paper", "kind": "Workshop", "domain": "wired", "themes": ["availability"], "selected": true },
+    { "id": "wue25", "title": "Investigating the Correlation between Minimal Cut Set and Flow Availabilities", "authors": "S. Janardhanan, A. I. Gómez Ryfka, C. Mas-Machuca", "venue": "Würzburg Workshop on 6G Networks (WueWoWas)", "year": 2025, "doi": "10.25972/opus-42477", "award": "Best student paper", "kind": "Workshop", "domain": "wired", "themes": ["availability"], "selected": true },
     { "id": "icton25a", "title": "PyRobust: An Open-Source Robustness Surface Generation Tool", "authors": "S. Janardhanan, J. Erhardt, C. Mas-Machuca", "venue": "ICTON", "year": 2025, "doi": "10.1109/ICTON67126.2025.11125180", "kind": "Conference", "domain": "wired", "themes": ["resilience"] },
     { "id": "icton25b", "title": "Interactive Demonstration of an Open-Source Dependability Suite for Communication Networks", "authors": "S. Janardhanan, J. Patricia, W. Kellerer, C. Mas-Machuca", "venue": "ICTON", "year": 2025, "doi": "10.1109/ICTON67126.2025.11125080", "kind": "Demo", "domain": "wired", "themes": ["resilience"] },
     { "id": "icton25c", "title": "Dependency Analysis of Optical Access Networks on Electrical Distribution Networks", "authors": "C. Bermudez Serna, S. Janardhanan, E. Doğan, A. Sharma, C. Mas-Machuca", "venue": "ICTON", "year": 2025, "doi": "10.1109/ICTON67126.2025.11125340", "kind": "Conference", "domain": "wired", "themes": ["resilience"] },
@@ -141,9 +142,11 @@ window.PROFILE = {
     { "id": "icsrs22", "title": "Modeling and Evaluation of a Data Center Sovereignty with Software Failures", "authors": "S. Janardhanan, C. Mas-Machuca", "venue": "System Reliability and Safety (ICSRS)", "year": 2022, "doi": "10.1109/ICSRS56243.2022.10067479", "award": "Best presentation", "kind": "Conference", "domain": "wired", "themes": ["sovereignty"] },
     { "id": "drcn22", "title": "Modeling and Evaluation of a Data Center Sovereignty", "authors": "S. Janardhanan, C. Mas-Machuca", "venue": "Design of Reliable Communication Networks (DRCN)", "year": 2022, "doi": "10.1109/DRCN53993.2022.9758037", "kind": "Conference", "domain": "wired", "themes": ["sovereignty"] },
     { "id": "tnsm21", "title": "Enabling Dynamically Centralized RAN Architectures in 5G and Beyond", "authors": "A. Martínez Alba, S. Janardhanan, W. Kellerer", "venue": "IEEE Transactions on Network and Service Management", "year": 2021, "doi": "10.1109/TNSM.2021.3071975", "kind": "Journal", "domain": "wireless", "themes": [], "selected": true },
-    { "id": "globecom20", "title": "Dynamics of the Flexible Functional Split Selection in 5G Networks", "authors": "A. Martínez Alba, S. Janardhanan, W. Kellerer", "venue": "IEEE GLOBECOM", "year": 2020, "doi": "10.1109/GLOBECOM42002.2020.9322543", "kind": "Conference", "domain": "wireless", "themes": [] }
+    { "id": "globecom20", "title": "Dynamics of the Flexible Functional Split Selection in 5G Networks", "authors": "A. Martínez Alba, S. Janardhanan, W. Kellerer", "venue": "IEEE GLOBECOM", "year": 2020, "doi": "10.1109/GLOBECOM42002.2020.9322543", "kind": "Conference", "domain": "wireless", "themes": [] },
+    { "id": "wimob19", "title": "Design and Deployment of a Wireless BAN at the Edge for Reliable Healthcare Monitoring", "authors": "L. Galluccio, S. Janardhanan, Y. Narayan, P. Nagaradjane", "venue": "Wireless and Mobile Computing, Networking and Communications (WiMob)", "year": 2019, "doi": "10.1109/WIMOB.2019.8923286", "kind": "Conference", "domain": "wireless", "themes": [] }
   ],
   "questions": [
+    { "q": "Can a cheap smart watch be the gateway for medical body sensors?", "pub": "wimob19" },
     { "q": "What happens to a satellite and 5G connection when one of the two links fails?", "pub": "fnwf26" },
     { "q": "How can an operator tell whether it depends too much on one manufacturer?", "pub": "comag26" },
     { "q": "Which nodes in a network can it least afford to lose?", "pub": "relmag26" },
