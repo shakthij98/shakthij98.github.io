@@ -39,7 +39,7 @@ const themeOptions = Object.entries(P.themes).map(([k, t]) => [k, t.name]);
   const show = k => {
     for (const side of ['wired', 'wireless', 'devops']) {
       const w = P.work[side].filter(x => k === 'all' || x.themes.includes(k));
-      $(side).innerHTML = w.map(x => `<article class="item"><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p><p class="refs">${tags(x.themes)}${x.pubs.map(ref).join('')}${x.demo ? `<a href="#${x.demo}">Try the demo</a>` : ''}</p></article>`).join('') || '<p class="none">Nothing under this question yet.</p>';
+      $(side).innerHTML = w.map(x => `<article class="item"><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p>${x.themes.length ? `<p class="refs labels">${tags(x.themes)}</p>` : ''}${x.pubs.length || x.demo ? `<p class="refs">${x.pubs.map(ref).join('')}${x.demo ? `<a href="#${x.demo}">Try the demo</a>` : ''}</p>` : ''}</article>`).join('') || '<p class="none">Nothing under this question yet.</p>';
     }
     $('work-line').textContent = k === 'all' ? '' : P.themes[k].line;
   };

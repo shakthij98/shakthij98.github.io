@@ -68,6 +68,7 @@ svg text{font-family:Montserrat,Arial,sans-serif}
 .wired .side-head{background:var(--wired)}.wireless .side-head{background:var(--wireless)}.devops .side-head{background:var(--devops)}
 .item{padding:20px 0;border-bottom:1px solid var(--line);display:grid;gap:6px}
 .item .refs{font-size:15px;display:flex;flex-wrap:wrap;gap:4px 16px}
+.item .labels{gap:2px 10px}.item .labels .tag{font-size:13px}
 .tag{font-size:15px;font-weight:650;color:var(--c)}
 .none{padding:20px 0;color:var(--soft)}
 
