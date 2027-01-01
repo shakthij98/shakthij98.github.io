@@ -17,10 +17,12 @@ window.PROFILE = {
       "from": "December 2021", "to": "present",
       "points": [
         "Introduced new metrics for network sovereignty, reliability, and robustness, and built heuristics and linear programs that maximize them within a cost budget.",
-        "Developed six open-source tools (PyRBD, PyRBD++, PyRBD3, PyRobust, Fast-MCS, and a dependability suite with a GUI) with parallel Python and C++ code. Building a CI/CD pipeline on GitHub Actions and a Docker container for them.",
+        "Developed six open-source tools (PyRBD, PyRBD++, PyRBD3, PyRobust, Fast-MCS, and a dependability suite with a GUI) with parallel Python and C++ code. PyRBD3 cut the exact availability analysis of a 17-city network from 2.7 minutes to 0.03 seconds. With a student, building a CI/CD pipeline on GitHub Actions and a Docker container for them.",
         "Task lead for network sovereignty in the European CELTIC project SUSTAINET-Advance, and coordinator of the 6G Future Lab Bavaria at TUM. Delivered on time and within scope with several stakeholders.",
         "Planned a rail data network, core and transport networks, and fiber access networks (passive optical networks, ITU-T protection schemes) for robustness and cost, and gave operators design guidelines.",
-        "Investigating failure recovery in multi-zone cloud deployments on AWS and SAP, and schedulers and congestion control for Multipath QUIC in satellite and 5G networks.",
+        "Investigating failure recovery in the cloud: batching queues on AWS (SQS and Lambda), and connections across several AWS and SAP cloud zones with Multipath QUIC.",
+        "Monitoring the paths between AWS endpoints, and between SAP endpoints, to study their sovereignty.",
+        "Studying schedulers and congestion control for Multipath QUIC in satellite and 5G networks.",
         "Supervised 20+ student theses, managing several projects in parallel.",
         "Teaching: communication network reliability, techno-economic analysis of networks, optical networks."
       ]
@@ -119,7 +121,7 @@ window.PROFILE = {
     { "id": "fastmcs", "name": "Fast-MCS", "lang": "Python", "text": "Finds every minimal cut set in a large network: the smallest groups of parts whose loss breaks a connection.", "repo": "https://github.com/shakthij98/Fast-MCS", "pub": "nof26" },
     { "id": "pyrbd", "name": "PyRBD", "lang": "Python", "text": "Turns a network topology into reliability block diagrams and calculates the exact availability of each flow.", "repo": "https://github.com/shakthij98/PyRBD", "pub": "cqr24" },
     { "id": "pyrbdpp", "name": "PyRBD++", "lang": "C++ and Python", "text": "The faster successor, built on minimal cut sets and Boolean algebra, for large topologies.", "repo": "https://github.com/shakthij98/PyRBD_plusplus", "pub": "rndm25" },
-    { "id": "pyrbd3", "name": "PyRBD3", "lang": "C++ and Python", "text": "The current generation. It works from minimal path sets, and installs with one command.", "install": "pip install pyrbd3", "repo": "https://github.com/shakthij98/PyRBD3", "pub": "fnwf25" },
+    { "id": "pyrbd3", "name": "PyRBD3", "lang": "C++ and Python", "text": "The current generation. It works from minimal path sets, and installs with one command. For a 17-city network it takes 0.03 seconds, where PyRBD takes 2.7 minutes.", "install": "pip install pyrbd3", "repo": "https://github.com/shakthij98/PyRBD3", "pub": "fnwf25" },
     { "id": "pyrobust", "name": "PyRobust", "lang": "Python", "text": "Draws robustness surfaces: one picture of how a network degrades as more and more of it fails.", "repo": "https://github.com/shakthij98/PyRobust", "pub": "icton25a" },
     { "id": "suite", "name": "Dependability suite", "lang": "Graphical interface", "text": "Availability, sovereignty, centrality, and robustness of any network in one interactive window.", "repo": "https://github.com/shakthij98/DependabilitySuiteGUI", "pub": "icton25b" }
   ],
