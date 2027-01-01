@@ -116,7 +116,7 @@ window.PROFILE = {
       { "title": "Batching queues on AWS", "themes": [], "text": "Work in progress: messages wait in an SQS queue, and Lambda functions process them in batches.", "pubs": [] },
       { "title": "Path monitoring on AWS and SAP", "themes": [], "text": "Work in progress: monitoring the paths that traffic takes between AWS endpoints in one study, and between SAP endpoints in another.", "pubs": [] },
       { "title": "CI/CD and Docker for my open-source tools", "themes": [], "text": "Work in progress with a student: a CI/CD pipeline on GitHub Actions and a Docker container for the reliability tools listed below.", "pubs": [] },
-      { "title": "Multipath QUIC over cloud networks", "themes": ["availability", "resilience"], "text": "Work in progress: Multipath QUIC, which can use several paths at once, as the transport protocol over cloud networks.", "pubs": [] },
+      { "title": "Multipath QUIC over cloud networks", "themes": ["availability", "resilience"], "text": "Work in progress: how connections over cloud networks recover from failures with Multipath QUIC, which can use several paths at once.", "pubs": [] },
       { "title": "Failure recovery in the cloud", "themes": ["availability", "resilience"], "text": "Work in progress: how deployments that span several cloud zones on AWS and SAP recover when one zone fails.", "pubs": [] }
     ]
   },
