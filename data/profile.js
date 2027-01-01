@@ -111,7 +111,7 @@ window.PROFILE = {
     "devops": [
       { "title": "Batching Queues on AWS", "themes": [], "text": "Work in progress: messages wait in an SQS queue, and Lambda functions process them in batches.", "pubs": [] },
       { "title": "Path Monitoring on AWS and SAP", "themes": [], "text": "Work in progress: monitoring the paths that traffic takes between AWS endpoints in one study, and between SAP endpoints in another.", "pubs": [] },
-      { "title": "CI/CD and Docker for Open-Source Tools", "themes": [], "text": "Work in progress with a student: a CI/CD pipeline on GitHub Actions and a Docker container for the reliability tools listed below.", "pubs": [] },
+      { "title": "CI/CD, Docker, and Terraform for Open-Source Tools", "themes": [], "text": "Work in progress with a student: a CI/CD pipeline on GitHub Actions and a Docker container for the reliability tools listed below. Next step: describing the cloud setup as code with Terraform.", "pubs": [] },
       { "title": "Failure Recovery in the Cloud with Multipath QUIC", "themes": ["availability", "resilience"], "text": "Work in progress: how connections across several cloud zones on AWS and SAP recover from failures with Multipath QUIC, which can use several paths at once.", "pubs": [] }
     ]
   },
