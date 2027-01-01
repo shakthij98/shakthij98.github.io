@@ -1,7 +1,7 @@
 @font-face{font-family:Montserrat;font-display:swap;font-weight:100 900;src:url(fonts/montserrat-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+100-2AF,U+1E00-1EFF,U+20A0-20CF}
 @font-face{font-family:Montserrat;font-display:swap;font-weight:100 900;src:url(fonts/montserrat-latin-wght-normal.woff2) format("woff2")}
 /* Calm blues. Berry marks failures and resilience; teal marks sovereignty, brown marks planning. */
-:root{color-scheme:light;--ink:#16293b;--paper:#fff;--sky:#c5dcee;--wired:#8db7da;--wireless:#a9d6da;--blue:#2a66a5;--deep:#1f4a78;--soft-blue:#d5e5f2;--red:#9c3f5e;--green:#17696c;--tint:#edf4fa;--line:#cbd7e2;--soft:#46596b;--sat:#a9d6da;--ok:#1a7f45;--bad:#b3261e;
+:root{color-scheme:light;--ink:#16293b;--paper:#fff;--sky:#c5dcee;--wired:#8db7da;--wireless:#a9d6da;--devops:#b9c5e6;--blue:#2a66a5;--deep:#1f4a78;--soft-blue:#d5e5f2;--red:#9c3f5e;--green:#17696c;--tint:#edf4fa;--line:#cbd7e2;--soft:#46596b;--sat:#a9d6da;--ok:#1a7f45;--bad:#b3261e;
 --availability:var(--blue);--resilience:var(--red);--sovereignty:var(--green);--planning:#7d5c14}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:62px;-webkit-text-size-adjust:100%}
@@ -61,11 +61,11 @@ svg text{font-family:Montserrat,Arial,sans-serif}
 .filters button{font:inherit;font-weight:600;min-height:44px;padding:6px 16px;border:2px solid var(--c,var(--ink));color:var(--c,var(--ink));background:#fff;border-radius:22px;cursor:pointer}
 .filters button:hover{background:var(--tint)}.filters button[aria-pressed=true]{background:var(--c,var(--ink));color:#fff}
 .themeline{font-size:20px;font-weight:600;margin-top:18px}.themeline:empty{display:none}
-.two{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.two{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);align-items:start}
 .side-head{position:relative;overflow:hidden;min-height:212px;padding:20px 24px;display:flex;flex-direction:column;justify-content:flex-end;border-radius:8px}
 .side-head h3{font-size:clamp(28px,3vw,40px);font-weight:800}.side-head p{max-width:22ch;line-height:1.35}.side-head h3,.side-head p{position:relative}
-.side-head svg{position:absolute;right:0;top:0;height:100%;width:100%;overflow:visible}
-.wired .side-head{background:var(--wired)}.wireless .side-head{background:var(--wireless)}
+.side-head svg{position:absolute;right:0;top:0;height:100%;width:100%;overflow:visible}.wireless .side-head svg,.devops .side-head svg{height:106px;top:6px}
+.wired .side-head{background:var(--wired)}.wireless .side-head{background:var(--wireless)}.devops .side-head{background:var(--devops)}
 .item{padding:20px 0;border-bottom:1px solid var(--line);display:grid;gap:6px}
 .item .refs{font-size:15px;display:flex;flex-wrap:wrap;gap:4px 16px}
 .tag{font-size:15px;font-weight:650;color:var(--c)}
