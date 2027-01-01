@@ -17,6 +17,7 @@ Then open http://localhost:8000.
 | What | Where |
 | --- | --- |
 | All text: CV, projects, tools, papers, awards | `data/profile.js` |
+| Profile photo (square) | `assets/photo.jpg` |
 | Colors and layout | `assets/style.css` |
 | City map, cut sets, and routes | `assets/network.js` |
 | Demo menu, the good/bad tiles, the line charts | `assets/demos.js` |
