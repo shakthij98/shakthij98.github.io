@@ -3,7 +3,7 @@ const P = window.PROFILE, NET = window.NET, $ = id => document.getElementById(id
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pubs = Object.fromEntries(P.publications.map(p => [p.id, p]));
 const count = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
-const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + (a.length > 2 ? ', and ' : ' and ') + a[a.length - 1];
 const tags = t => t.map(k => `<span class="tag" style="--c:var(--${k})">${P.themes[k].name}</span>`).join(' ');
 const ref = id => { const p = pubs[id]; return `<a href="#p-${id}">${esc(p.venue.match(/\(([A-Za-z]+)\)$/)?.[1] || p.venue)} ${p.year}</a>`; };
 const buttons = (host, options, onPick) => {
