@@ -3,7 +3,7 @@ const P = window.PROFILE, NET = window.NET, $ = id => document.getElementById(id
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pubs = Object.fromEntries(P.publications.map(p => [p.id, p]));
 const count = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
-const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + (a.length > 2 ? ', and ' : ' and ') + a[a.length - 1];
 const tags = t => t.map(k => `<span class="tag" style="--c:var(--${k})">${P.themes[k].name}</span>`).join(' ');
 const ref = id => { const p = pubs[id]; return `<a href="#p-${id}">${esc(p.venue.match(/\(([A-Za-z]+)\)$/)?.[1] || p.venue)} ${p.year}</a>`; };
 const buttons = (host, options, onPick) => {
@@ -39,7 +39,7 @@ const themeOptions = Object.entries(P.themes).map(([k, t]) => [k, t.name]);
   const show = k => {
     for (const side of ['wired', 'wireless', 'devops']) {
       const w = P.work[side].filter(x => k === 'all' || x.themes.includes(k));
-      $(side).innerHTML = w.map(x => `<article class="item"><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p><p class="refs">${tags(x.themes)}${x.pubs.map(ref).join('')}${x.demo ? `<a href="#${x.demo}">Try the demo</a>` : ''}</p></article>`).join('') || '<p class="none">Nothing under this question yet.</p>';
+      $(side).innerHTML = w.map(x => `<article class="item"><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p>${x.themes.length ? `<p class="refs labels">${tags(x.themes)}</p>` : ''}${x.pubs.length || x.demo ? `<p class="refs">${x.pubs.map(ref).join('')}${x.demo ? `<a href="#${x.demo}">Try the demo</a>` : ''}</p>` : ''}</article>`).join('') || '<p class="none">Nothing under this question yet.</p>';
     }
     $('work-line').textContent = k === 'all' ? '' : P.themes[k].line;
   };

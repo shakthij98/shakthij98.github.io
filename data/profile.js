@@ -17,10 +17,12 @@ window.PROFILE = {
       "from": "December 2021", "to": "present",
       "points": [
         "Introduced new metrics for network sovereignty, reliability, and robustness, and built heuristics and linear programs that maximize them within a cost budget.",
-        "Developed six open-source tools (PyRBD, PyRBD++, PyRBD3, PyRobust, Fast-MCS, and a dependability suite with a GUI) with parallel Python and C++ code. Building a CI/CD pipeline on GitHub Actions and a Docker container for them.",
+        "Developed six open-source tools (PyRBD, PyRBD++, PyRBD3, PyRobust, Fast-MCS, and a dependability suite with a GUI) with parallel Python and C++ code. PyRBD3 cut the exact availability analysis of a 17-city network from 2.7 minutes to 0.03 seconds. With a student, building a CI/CD pipeline on GitHub Actions and a Docker container for them.",
         "Task lead for network sovereignty in the European CELTIC project SUSTAINET-Advance, and coordinator of the 6G Future Lab Bavaria at TUM. Delivered on time and within scope with several stakeholders.",
         "Planned a rail data network, core and transport networks, and fiber access networks (passive optical networks, ITU-T protection schemes) for robustness and cost, and gave operators design guidelines.",
-        "Investigating failure recovery in multi-zone cloud deployments on AWS and SAP, and schedulers and congestion control for Multipath QUIC in satellite and 5G networks.",
+        "Investigating failure recovery in the cloud: batching queues on AWS (SQS and Lambda), and connections across several AWS and SAP cloud zones with Multipath QUIC.",
+        "Monitoring the paths between AWS endpoints, and between SAP endpoints, to study their sovereignty.",
+        "Studying schedulers and congestion control for Multipath QUIC in satellite and 5G networks.",
         "Supervised 20+ student theses, managing several projects in parallel.",
         "Teaching: communication network reliability, techno-economic analysis of networks, optical networks."
       ]
@@ -93,33 +95,33 @@ window.PROFILE = {
   "work": {
     "wired": [
       { "title": "Availability and Sovereignty", "demo": "demo-sov", "themes": ["availability", "sovereignty", "planning"], "text": "Three ways to score how much a core network depends on its manufacturers, and optimizers that keep that dependency low. Iroh adds availability: it finds the critical nodes, gives them more reliable equipment, and spreads them across manufacturers, within a budget. For open disaggregated network components, the work looks inside the box, because two switches from different brands can share the same chip.", "pubs": ["comag26", "tr25", "icton24", "access26", "fnwf24"] },
-      { "title": "Data Centers", "themes": ["availability", "sovereignty"], "text": "Which switch parts bring a data center down, and how to arrange manufacturers across common topologies.", "pubs": ["dsa23", "icsrs22", "drcn22"] },
+      { "title": "Data Centers", "themes": ["availability", "sovereignty", "planning"], "text": "Which switch parts bring a data center down, and how to arrange manufacturers across common topologies.", "pubs": ["dsa23", "icsrs22", "drcn22"] },
       { "title": "Rail Data Networks", "demo": "demo-rail", "themes": ["resilience", "planning"], "text": "Joining the rail data network and the core network for German inter-city rail reached nearly the best possible robustness while cutting link costs by 75%.", "pubs": ["icsrs24"] },
       { "title": "Critical Nodes and Links", "themes": ["availability", "resilience", "sovereignty", "planning"], "text": "Minimal cut sets show which nodes a network cannot afford to lose. From there, the work picks the few new links that help the most for their cost, and Zohra chooses routes and manufacturers together, so the budget buys the most availability.", "pubs": ["ccnc27", "ants24", "relmag26", "wue25", "cqr23"] },
       { "title": "Passive Optical Networks and Electrical Grids", "demo": "demo-acc", "themes": ["resilience", "planning"], "text": "Fiber to the home still needs electricity. This planning study fails streets in both networks and compares protection schemes. Work in progress: new topologies with street layouts, based on the low and medium voltage grids of SimBench, for planning both networks.", "pubs": ["icton25c"] },
-      { "title": "Multi-Domain Routing", "themes": ["availability", "sovereignty"], "text": "Finding the most available and sovereign route across networks whose operators keep their details private.", "pubs": ["fnwf26md"] }
+      { "title": "Multi-Domain Routing", "themes": ["availability", "sovereignty", "planning"], "text": "Finding the most available and sovereign route across networks whose operators keep their details private.", "pubs": ["fnwf26md"] }
     ],
     "wireless": [
       { "title": "Multipath Transport Protocols in Satellite-Terrestrial Integrated Networks", "demo": "demo-sat", "themes": ["availability", "resilience"], "text": "What Multipath TCP does when the satellite or the 5G link drops: five congestion control algorithms and four schedulers, tested in emulation with Airbus. Work in progress: how schedulers and congestion control behave when Multipath QUIC uses both links at once.", "pubs": ["fnwf26"] },
       { "title": "Sovereignty in Satellite Networks", "themes": ["sovereignty"], "text": "I studied Iris², the planned European satellite constellation, during a research stay at Airbus Research and Technology.", "pubs": [] },
       { "title": "5G RAN - Flexible Functional Split", "themes": ["planning"], "demo": "demo-ran", "text": "Flexible functional splits: moving radio processing between the antennas and a central unit as interference changes, evaluated on operator-grade hardware.", "pubs": ["tnsm21", "globecom20"] },
-      { "title": "5G Testbed - srsRAN", "themes": ["planning"], "text": "Flexible functional splits in a working 5G base station, built with software radios and srsRAN at TUM.", "pubs": [] },
+      { "title": "5G Testbed - srsRAN", "themes": ["planning"], "text": "Flexible functional splits in a working 5G base station, built with software radios and srsRAN at TUM.", "pubs": ["tnsm21", "globecom20"] },
       { "title": "Body Area Networks", "themes": ["planning"], "text": "Body sensors report through an ordinary smart watch, and computers at the network edge spot anomalies and raise alerts early. Built and tested as a real system.", "pubs": ["wimob19"] },
       { "title": "Wireless Sensor Networks", "themes": ["planning"], "text": "A wireless sensor network that monitors workplace ergonomics, built with Zolertia motes at TUM.", "pubs": [] },
       { "title": "Low Power Wide Area Networks", "themes": ["planning"], "text": "Coverage and efficiency studies with NB-IoT, LoRaWAN, and Sigfox in Catania. Before that, short-range radio: industrial applications of Bluetooth modules in Chennai.", "pubs": [] }
     ],
     "devops": [
-      { "title": "Batching Queues on AWS", "themes": [], "text": "Work in progress: messages wait in an SQS queue, and Lambda functions process them in batches.", "pubs": [] },
-      { "title": "Path Monitoring on AWS and SAP", "themes": [], "text": "Work in progress: monitoring the paths that traffic takes between AWS endpoints in one study, and between SAP endpoints in another.", "pubs": [] },
-      { "title": "CI/CD, Docker, and Terraform for Open-Source Tools", "themes": [], "text": "Work in progress with a student: a CI/CD pipeline on GitHub Actions and a Docker container for the reliability tools listed below. Next step: describing the cloud setup as code with Terraform.", "pubs": [] },
-      { "title": "Failure Recovery in the Cloud with Multipath QUIC", "themes": ["availability", "resilience"], "text": "Work in progress: how connections across several cloud zones on AWS and SAP recover from failures with Multipath QUIC, which can use several paths at once.", "pubs": [] }
+      { "title": "Batching Queues on AWS", "themes": ["resilience"], "text": "Work in progress: failure recovery in batching queues, where messages wait in an SQS queue and Lambda functions process them in batches.", "pubs": [] },
+      { "title": "Path Monitoring on AWS and SAP", "themes": ["sovereignty"], "text": "Work in progress: monitoring the paths that traffic takes between AWS endpoints in one study, and between SAP endpoints in another.", "pubs": [] },
+      { "title": "CI/CD, Docker, and Terraform for Open-Source Tools", "themes": ["availability", "resilience"], "text": "Operational availability and resilience. Work in progress with a student: a CI/CD pipeline on GitHub Actions and a Docker container for the reliability tools listed below. Next step: describing the cloud setup as code with Terraform.", "pubs": [] },
+      { "title": "Failure Recovery in the Cloud with Multipath QUIC", "themes": ["resilience"], "text": "Work in progress: how connections across several cloud zones on AWS and SAP recover from failures with Multipath QUIC, which can use several paths at once.", "pubs": [] }
     ]
   },
   "tools": [
     { "id": "fastmcs", "name": "Fast-MCS", "lang": "Python", "text": "Finds every minimal cut set in a large network: the smallest groups of parts whose loss breaks a connection.", "repo": "https://github.com/shakthij98/Fast-MCS", "pub": "nof26" },
     { "id": "pyrbd", "name": "PyRBD", "lang": "Python", "text": "Turns a network topology into reliability block diagrams and calculates the exact availability of each flow.", "repo": "https://github.com/shakthij98/PyRBD", "pub": "cqr24" },
     { "id": "pyrbdpp", "name": "PyRBD++", "lang": "C++ and Python", "text": "The faster successor, built on minimal cut sets and Boolean algebra, for large topologies.", "repo": "https://github.com/shakthij98/PyRBD_plusplus", "pub": "rndm25" },
-    { "id": "pyrbd3", "name": "PyRBD3", "lang": "C++ and Python", "text": "The current generation. It works from minimal path sets, and installs with one command.", "install": "pip install pyrbd3", "repo": "https://github.com/shakthij98/PyRBD3", "pub": "fnwf25" },
+    { "id": "pyrbd3", "name": "PyRBD3", "lang": "C++ and Python", "text": "The current generation. It works from minimal path sets, and installs with one command. For a 17-city network it takes 0.03 seconds, where PyRBD takes 2.7 minutes.", "install": "pip install pyrbd3", "repo": "https://github.com/shakthij98/PyRBD3", "pub": "fnwf25" },
     { "id": "pyrobust", "name": "PyRobust", "lang": "Python", "text": "Draws robustness surfaces: one picture of how a network degrades as more and more of it fails.", "repo": "https://github.com/shakthij98/PyRobust", "pub": "icton25a" },
     { "id": "suite", "name": "Dependability suite", "lang": "Graphical interface", "text": "Availability, sovereignty, centrality, and robustness of any network in one interactive window.", "repo": "https://github.com/shakthij98/DependabilitySuiteGUI", "pub": "icton25b" }
   ],
