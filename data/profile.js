@@ -102,7 +102,6 @@ window.PROFILE = {
       { "title": "Routing and buying at the same time", "themes": ["availability", "planning"], "text": "Zohra chooses the routes and the manufacturers together, so the budget buys the most availability.", "pubs": ["cqr23"] },
       { "title": "Fiber access and the power grid", "demo": "demo-acc", "themes": ["resilience", "planning"], "text": "Fiber to the home still needs electricity. This planning study fails streets in both networks and compares protection schemes.", "pubs": ["icton25c"] },
       { "title": "Street layouts for fiber and power", "themes": ["planning"], "text": "Work in progress: new topologies with street layouts, based on the low and medium voltage grids of SimBench, for planning optical access and electrical networks.", "pubs": [] },
-      { "title": "Failure recovery in the cloud", "themes": ["availability", "resilience"], "text": "Work in progress: how deployments that span several cloud zones on AWS and SAP recover when one zone fails.", "pubs": [] },
       { "title": "Multi-domain routing", "themes": ["availability"], "text": "Finding the most available route across networks whose operators keep their details private.", "pubs": ["fnwf26md"] }
     ],
     "wireless": [
@@ -112,6 +111,13 @@ window.PROFILE = {
       { "title": "Body area network for healthcare", "themes": ["planning"], "text": "Body sensors report through an ordinary smart watch, and computers at the network edge spot anomalies and raise alerts early. Built and tested as a real system.", "pubs": ["wimob19"] },
       { "title": "5G testbed", "themes": ["planning"], "text": "Flexible functional splits in a working 5G base station, built with software radios and srsRAN at TUM.", "pubs": [] },
       { "title": "Sensor networks and low-power radio", "themes": ["planning"], "text": "A sensor network for healthier desks at TUM, and coverage studies with NB-IoT, LoRaWAN, and Sigfox in Catania.", "pubs": [] }
+    ],
+    "devops": [
+      { "title": "Batching queues on AWS", "themes": [], "text": "Work in progress: messages wait in an SQS queue, and Lambda functions process them in batches.", "pubs": [] },
+      { "title": "Path monitoring on AWS and SAP", "themes": [], "text": "Work in progress: monitoring the paths that traffic takes between AWS endpoints in one study, and between SAP endpoints in another.", "pubs": [] },
+      { "title": "CI/CD and Docker for my open-source tools", "themes": [], "text": "Work in progress with a student: a CI/CD pipeline on GitHub Actions and a Docker container for the reliability tools listed below.", "pubs": [] },
+      { "title": "Multipath QUIC over cloud networks", "themes": ["availability", "resilience"], "text": "Work in progress: Multipath QUIC, which can use several paths at once, as the transport protocol over cloud networks.", "pubs": [] },
+      { "title": "Failure recovery in the cloud", "themes": ["availability", "resilience"], "text": "Work in progress: how deployments that span several cloud zones on AWS and SAP recover when one zone fails.", "pubs": [] }
     ]
   },
   "tools": [
