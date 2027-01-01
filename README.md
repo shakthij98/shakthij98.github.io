@@ -28,6 +28,8 @@ Then open http://localhost:8000.
 | Sovereignty demo, paper list, contact menu, filters | `assets/site.js` |
 | Drawings in the paper drop-downs (the words are in `data/profile.js`, `brief`) | `assets/figures.js` |
 
+After changing `assets/style.css`, raise the number in `style.css?v=9` in `index.html`, so returning visitors don't see new pages with old styles.
+
 After changing `data/profile.js`, rebuild the PDF so it matches the page:
 
 ```
